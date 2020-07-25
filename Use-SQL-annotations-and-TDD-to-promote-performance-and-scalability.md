@@ -2,6 +2,9 @@ _We could add many things to this document! It's a **draft** version. Don't hesi
 
 At first, we will implement business, functionnal, behavior with the help of *Test-Driven Development* (TDD). In a second step, we will use TDD to implement some persistence performance properties.
 
+
+![](https://github.com/quick-perf/doc/blob/master/doc/images/TDD.jpg)
+
 <br>
 
 **Write a failing test on business behavior**
