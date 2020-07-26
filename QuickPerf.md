@@ -19,7 +19,7 @@
   <a href="https://twitter.com/quickperf">
       <img src="https://img.shields.io/twitter/follow/QuickPerf.svg?label=Follow%20%40QuickPerf&style=social"
            alt = "Twitter Follow">
-  </a>  
+  </a> 
   &nbsp;&nbsp;
   <a href="https://gitter.im/quickperf">
      <img src="https://img.shields.io/gitter/room/quick-perf/quickperf?color=orange"
@@ -29,6 +29,10 @@
   <a href="https://github.com/quick-perf/quickperf">
   :octocat:
   </a>
+ &nbsp;&nbsp;
+  <a href="https://www.youtube.com/playlist?list=PLyRtZQwOxA6ekhEr2H2nNV42ZLD8OkPEx">
+:tv:
+  </a>   
 <p align="center">
 
 ---
