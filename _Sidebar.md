@@ -15,7 +15,7 @@
 
 ### **How to**
 :point_right: &nbsp;**[Detect and fix N+1 SELECT](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf)**<br><br>
-:point_right: &nbsp;**[Use TDD to implement persistence <br> performance properties](Use-TDD-to-implement-persistence-performance-properties)**
+:point_right: &nbsp;**[Use SQL annotations and TDD <br> to promote performance <br> and scalability](https://github.com/quick-perf/doc/wiki/Use-SQL-annotations-and-TDD-to-promote-performance-and-scalability)**
 
 ### Project examples
 :point_right: &nbsp;**[Maven performance](https://github.com/quick-perf/maven-test-bench)**<br><br>
