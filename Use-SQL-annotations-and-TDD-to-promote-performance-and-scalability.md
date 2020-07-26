@@ -7,7 +7,7 @@ At first, we will implement business, functionnal, behavior with the help of *Te
 
 TDD is about, from [@mirjam_diala](https://twitter.com/mirjam_diala):
 
-![](https://twitter.com/jrosaproenca/status/1225343779135205376/photo/1)
+![](https://pbs.twimg.com/media/EQFLqoVUUAAH3tO?format=jpg&name=small)
 
 <br>
 
