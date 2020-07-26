@@ -5,6 +5,10 @@ At first, we will implement business, functionnal, behavior with the help of *Te
 
 ![](https://github.com/quick-perf/doc/blob/master/doc/images/TDD.jpg)
 
+TDD is about, from [@mirjam_diala](https://twitter.com/mirjam_diala):
+
+![](https://twitter.com/jrosaproenca/status/1225343779135205376/photo/1)
+
 <br>
 
 **Write a failing test on business behavior**
