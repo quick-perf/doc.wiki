@@ -1,6 +1,6 @@
 On this page, we gather frequently asked questions.
 
-If you don't find the answer to your question, please explore a little documentation. You still don't get your answer? Don't hesitate to [create a question issue](https://github.com/quick-perf/quickperf/issues/new?assignees=&labels=question&template=question.md&title=) or leave a message on the [chat](https://gitter.im/quickperf).
+If you don't find the answer to your question, please explore the documentation for a few minutes. You still don't get your answer? Don't hesitate to [create a question issue](https://github.com/quick-perf/quickperf/issues/new?assignees=&labels=question&template=question.md&title=) or leave a message on the [chat](https://gitter.im/quickperf).
 
 
 # General
