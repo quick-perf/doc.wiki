@@ -73,6 +73,9 @@ Easily [**detect N+1 select**](https://github.com/quick-perf/doc/wiki/Easily-det
 To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM or use [some core annotations](https://github.com/quick-perf/doc/wiki/core-annotations) (@DisableQuickPerf, @FunctionalIteration, 
 @DisableGlobalAnnotations).
 
+# Frequently Asked questions
+[Here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions)
+
 # Project examples
 [Maven performance](https://github.com/quick-perf/maven-test-bench)<br><br>
 [QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)
