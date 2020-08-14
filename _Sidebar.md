@@ -26,8 +26,9 @@
 :point_right: &nbsp;**[Quarkus - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/quarkus)**
 
 ### **Miscellaneous**
-:point_right: &nbsp;**[QuickPerf code](https://github.com/quick-perf/quickperf)**<br><br>
-:point_right: &nbsp;**[Gradle users](https://github.com/quick-perf/doc/wiki/Gradle-users)**
+:point_right: &nbsp;**[FAQ](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions)**<br><br>
+:point_right: &nbsp;**[QuickPerf code](https://github.com/quick-perf/quickperf)**
+
 
 
 
