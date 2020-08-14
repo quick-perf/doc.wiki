@@ -1,20 +1,17 @@
 # General
 
-**QuickPerf annotations are not executed**
-
- &nbsp; &nbsp; :point_right:  &nbsp;  Please check that your test is a [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).
-
-<br>
+**QuickPerf annotations are not executed** <details>
+Please check that your test is a [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).
+</details>
 
 **_org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0_ not found**
+<details>
+:point_right: <b>Maven</b>
 
- &nbsp; &nbsp; :point_right: &nbsp; Maven, 
-`Failure to find org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0 in`
+The error message contains `Failure to find org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0 in`.
 
- &nbsp; &nbsp; &nbsp; Add the `https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs` repository to the POM file
+Add the `https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs` repository to the POM file:
 
-
- &nbsp; &nbsp; &nbsp;
 ```xml
 <repositories>
         <repository>
@@ -28,8 +25,9 @@
 </repositories>
 ```
 
- &nbsp; &nbsp; :point_right: &nbsp; Gradle 
- &nbsp; &nbsp; &nbsp; Add the `https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs` repository to the `build.gradle` file
+:point_right: **Gradle** 
+
+Add the `https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs` repository to the `build.gradle` file:
 
 ```XMLX
 repositories {
@@ -37,7 +35,7 @@ repositories {
 	maven { url 'https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs' }
 } 
 ```
-
+</details>
 
 
 
