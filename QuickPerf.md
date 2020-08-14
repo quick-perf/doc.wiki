@@ -74,7 +74,8 @@ To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM
 @DisableGlobalAnnotations).
 
 # Frequently Asked questions
-[Here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions)
+
+The answer to your question may be[here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions).
 
 # Project examples
 [Maven performance](https://github.com/quick-perf/maven-test-bench)<br><br>
