@@ -2,7 +2,11 @@
 <img src="https://pbs.twimg.com/profile_banners/926219963333038086/1518645789" alt="QuickPerf"/>
 </div><br>
 
+<div align="center">
+
 >***QuickPerf is a testing library for Java to quickly evaluate and improve some performance properties.***
+
+</div>
 
 ---
 <p align="center">
@@ -37,11 +41,10 @@
 
 ---
 
-**QuickPerf works with JUnit 4, JUnit 5, TestNG and a JDK 1.7+.** <br>
+QuickPerf works with a JDK 1.7+.<br>
 
 
-## Execute QuickPerf
-
+## Configure
 <table>
  <tr>
     <td><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
@@ -89,21 +92,19 @@ The annotation is on the test method. It overrides the configuration of the same
 </table>
 
 ## How to
-:point_right: &nbsp;Disable QuickPerf
 
-<details>
-
-To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM or use [some core annotations](https://github.com/quick-perf/doc/wiki/core-annotations) (@DisableQuickPerf, @FunctionalIteration, 
-@DisableGlobalAnnotations).
-
-</details>
- 
-:point_right: &nbsp;[Detect and fix N+1 select](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf)
+<table>
+ <tr>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf">Detect and fix N+1 select</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Disable-QuickPerf">Disable QuickPerf</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Create-an-annotation">Create an annotation</a></h3></td>
+ </tr>
+</table>
 
 ## Frequently Asked questions
 
 The answer to your question may be [here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions).
 
 ## Project examples
-[Maven performance](https://github.com/quick-perf/maven-test-bench)<br><br>
-[QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)
+[QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)<br/><br/>
+[Maven performance](https://github.com/quick-perf/maven-test-bench)
