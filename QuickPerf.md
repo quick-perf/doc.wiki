@@ -39,17 +39,27 @@
 
 **QuickPerf works with JUnit 4, JUnit 5, TestNG and a JDK 1.7+.** <br>
 
-# Execute QuickPerf
-## [With JUnit 4](https://github.com/quick-perf/doc/wiki/JUnit-4)
-## [With JUnit 5](https://github.com/quick-perf/doc/wiki/JUnit-5)
-## [With TestNG](https://github.com/quick-perf/doc/wiki/TestNG)
-## [With Spring](https://github.com/quick-perf/doc/wiki/Spring)
-## [With Micronaut (*preview*)](https://github.com/quick-perf/quickperf-examples#micronaut)
-## [With Quarkus (*preview*)](https://github.com/quick-perf/quickperf-examples#quarkus)
-## [Have clickable links in your IDE](https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE)
 
-# Use QuickPerf features
-## Annotation scopes
+## Execute QuickPerf
+
+<table>
+ <tr>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-5">JUnit 5</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/TestNG">TestNG</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">Have clickable links in your IDE</a></h3></td>
+ </tr>
+ <tr>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut (preview)</a></h3></td>
+    <td><h3><a href="https://github.com/quick-perf/quickperf-examples#quarkus">Quarkus (preview)</a></h3></td>
+ </tr>
+ <tr>
+    </tr>
+</table>
+
+## Use QuickPerf features
+### Annotation scopes
 An annotation can have three scopes:
 * **Global scope** <br>
 The annotation applies on each [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).<br>
@@ -62,24 +72,32 @@ The annotation is on the test method. It overrides the configuration of the same
 
 💡 **[Examples illustrating how annotation scopes work](https://github.com/quick-perf/doc/wiki/Example-illustrating-how-annotation-scopes-work)**
 
-## [Core](https://github.com/quick-perf/doc/wiki/core-annotations)
-Execution time, debugging, ...
-## [JVM](https://github.com/quick-perf/doc/wiki/JVM-annotations)
-Heap allocation, profiling, ...
-## [SQL](https://github.com/quick-perf/doc/wiki/SQL-annotations)
-Easily [**detect N+1 select**](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf), JDBC batching disabled, ...
+### Annotations
 
-# How to
-[Detect and fix N+1 select](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf)
+<table>
+ <tr>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">JVM</a></h3> Heap allocation, profiling, ...</td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">SQL</a></h3> <a href="https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf"><bold>Easily <bold>detect N+1 select</bold></a>, JDBC batching disabled, ...</td>
+    <td><h3><a href="https://github.com/quick-perf/doc/wiki/core-annotations">Core</a></h3> Execution time, debugging, ...</td>
+ </tr>
+</table>
 
-# Disable QuickPerf
+## How to
+:point_right: &nbsp;Disable QuickPerf
+
+<details>
+
 To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM or use [some core annotations](https://github.com/quick-perf/doc/wiki/core-annotations) (@DisableQuickPerf, @FunctionalIteration, 
 @DisableGlobalAnnotations).
 
-# Frequently Asked questions
+</details>
+ 
+:point_right: &nbsp;[Detect and fix N+1 select](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf)
+
+## Frequently Asked questions
 
 The answer to your question may be [here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions).
 
-# Project examples
+## Project examples
 [Maven performance](https://github.com/quick-perf/maven-test-bench)<br><br>
 [QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)
