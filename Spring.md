@@ -68,7 +68,7 @@ After that, you can evaluate the SQL properties of the database repositories, th
 ```java
 	import org.springframework.context.annotation.Bean;
 	import org.springframework.context.annotation.Configuration;
-	import quickperf.spring.QuickPerfProxyBeanPostProcessor;
+	import org.quickperf.spring.sql.QuickPerfProxyBeanPostProcessor;
 
 	@Configuration
 	public class Configs {
