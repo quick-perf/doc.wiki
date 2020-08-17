@@ -47,15 +47,15 @@ QuickPerf works with a JDK 1.7+.<br>
 ## Configure
 <table>
  <tr>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-5">JUnit 5</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/TestNG">TestNG</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">Have clickable links in your IDE</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-5">JUnit 5</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/TestNG">TestNG</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">Clickable links<br />in your IDE</a></h3></td>
  </tr>
  <tr>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut (preview)</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/quickperf-examples#quarkus">Quarkus (preview)</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut</h3> <i><b>Preview</b></i></a></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
  </tr>
  <tr>
     </tr>
@@ -85,9 +85,9 @@ The annotation is on the test method. It overrides the configuration of the same
 
 <table>
  <tr>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">JVM</a></h3><i>Heap allocation, profiling, ...</i></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/core-annotations">Core</a></h3><i>Execution time, debugging, ...</i></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">JVM</a></h3><i>Heap allocation, profiling, ...</i></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/core-annotations">Core</a></h3><i>Execution time, debugging, ...</i></td>
  </tr>
 </table>
 
@@ -95,9 +95,9 @@ The annotation is on the test method. It overrides the configuration of the same
 
 <table>
  <tr>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf">Detect and fix N+1 select</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Disable-QuickPerf">Disable QuickPerf</a></h3></td>
-    <td><h3><a href="https://github.com/quick-perf/doc/wiki/Create-an-annotation">Create an annotation</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf">Detect and fix N+1 select</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Disable-QuickPerf">Disable QuickPerf</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Create-an-annotation">Create an annotation</a></h3></td>
  </tr>
 </table>
 
