@@ -60,15 +60,21 @@
 
 ## Use QuickPerf features
 ### Annotation scopes
-An annotation can have three scopes:
+An annotation can have three scopes: **global**, **class**, **method**
+<details>
+<summary>Scope definitions</summary>
+
 * **Global scope** <br>
 The annotation applies on each [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).<br>
 To configure global scope annotations, create a class implementing `SpecifiableGlobalAnnotations` interface in an `org.quickperf` package.  <br>
 `CoreAnnotationBuilder`, `SqlAnnotationBuilder`, and `JvmAnnotationBuilder`are available to help to build global scope annotations.
-* **Test scope** <br>
+* **Class scope** <br>
 The annotation is on the test class. It overrides the configuration of the same annotation with global scope.
 * **Test method scope** <br>
 The annotation is on the test method. It overrides the configuration of the same annotation with test class and global scopes.
+
+</details>
+<br/>
 
 💡 **[Examples illustrating how annotation scopes work](https://github.com/quick-perf/doc/wiki/Example-illustrating-how-annotation-scopes-work)**
 
