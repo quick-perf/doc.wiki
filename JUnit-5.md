@@ -35,6 +35,8 @@ Then, add the following QuickPerf dependency in your POM file:
 
 You can use the [core](https://github.com/quick-perf/doc/wiki/Core-annotations) and [JVM](https://github.com/quick-perf/doc/wiki/JVM-annotations) annotations by adding `@QuickPerfTest` on the test class.
 
+Want to use [SQL annotations](https://github.com/quick-perf/doc/wiki/SQL-annotations) with Spring5? Please read [this](https://github.com/quick-perf/doc/wiki/Spring#spring-and-junit-5).
+
 QuickPerf / JUnit 5 project examples:
 * [jvm-junit5](https://github.com/quick-perf/quickperf-examples/tree/master/jvm-junit5)
 * [hibernate-junit5](https://github.com/quick-perf/quickperf-examples/tree/master/hibernate-junit5)
