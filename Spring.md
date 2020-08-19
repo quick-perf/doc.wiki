@@ -57,7 +57,7 @@ _QuickPerf annotations are executed after the loading of the SpringContext._ So,
 
 ## Configuration for SQL annotations
 
-To can use [SQL annotations](https://github.com/quick-perf/doc/wiki/SQL-annotations), you have to add a *QuickPerfProxyBeanPostProcessor* bean.<br>
+Before using [SQL annotations](https://github.com/quick-perf/doc/wiki/SQL-annotations), you have to add a *QuickPerfProxyBeanPostProcessor* bean.<br>
 To do this, you can look at the Java code examples below or [this Spring Boot project](https://github.com/quick-perf/quickperf-examples/tree/master/springboot-junit4).<br> 
 
 After that, you can evaluate the SQL properties of the database repositories, the Spring services or the Spring controller.
