@@ -192,12 +192,15 @@ A _SqlAnnotationBuilder_ class is available to configure SQL global annotations 
 
 ```java
 package org.quickperf;
-import org.quickperf.config.user.SpecifiableGlobalAnnotations;
-import org.quickperf.sql.annotation.SqlAnnotationBuilder;
+
+import org.quickperf.config.SpecifiableGlobalAnnotations;
+
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
 import java.util.Collection;
+
 import static org.quickperf.sql.annotation.SqlAnnotationBuilder.*;
+
 
 public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
     public Collection<Annotation> specifyAnnotationsAppliedOnEachTest() {
