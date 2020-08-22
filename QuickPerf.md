@@ -25,6 +25,10 @@
            alt = "Twitter Follow">
   </a> 
   &nbsp;&nbsp;
+  <a href="https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions">
+      :question:
+  </a> 
+  &nbsp;&nbsp;
   <a href="https://gitter.im/quickperf">
      <img src="https://img.shields.io/gitter/room/quick-perf/quickperf?color=orange"
           alt = "Gitter">
