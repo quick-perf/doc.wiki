@@ -20,10 +20,9 @@
          alt = "License">
   </a>
   &nbsp;&nbsp;
-  <a href="https://twitter.com/quickperf">
-      <img src="https://img.shields.io/twitter/follow/QuickPerf.svg?label=Follow%20%40QuickPerf&style=social"
-           alt = "Twitter Follow">
-  </a> 
+  <a href="https://twitter.com/quickperf">       
+    <img alt="@QuickPerf" src="https://img.shields.io/twitter/url?label=Twitter&style=social&url=https%3A%2F%2Ftwitter.com%2Fquickperf">
+  </a>
   &nbsp;&nbsp;
   <a href="https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions">
       :question:
