@@ -76,7 +76,7 @@ Disables QuickPerf features.
 Disables QuickPerf features.
 
 ## @DebugQuickPerf
-QuickPerf developers can use _@DebugQuickPerf_ to display debugging information in the console.
+QuickPerf developers can use _@DebugQuickPerf_ to display debugging information on the console.
 
 ## Configure core annotations with a global scope
 Annotations having a [global scope](https://github.com/quick-perf/doc/wiki/QuickPerf#annotation-scopes) apply on each test.
