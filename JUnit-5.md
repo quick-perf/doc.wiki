@@ -22,6 +22,7 @@ In the case of Maven, you can use the following dependency management:
                 <scope>import</scope>
             </dependency>
         </dependencies>
+ </dependencyManagement>
 ```
 
 Then, add the following QuickPerf dependency in your POM file:
