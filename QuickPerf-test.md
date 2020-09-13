@@ -4,7 +4,7 @@ A _QuickPerf test_ executes QuickPerf annotations.
 
 **How to create a QuickPerf test?**
 
-* **JUnit 4:** Add `@RunWith(QuickPerfJUnitRunner.class)` on the class
+* **JUnit 4:** Add `@RunWith(QuickPerfJUnitRunner.class)` on the test class
 
 * **JUnit 4 + Spring:** Replace `@RunWith(SpringRunner.class)` by `@RunWith(QuickPerfSpringRunner.class)`
 
