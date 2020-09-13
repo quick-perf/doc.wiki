@@ -6,7 +6,11 @@ If you don't find the answer to your question, please explore the documentation 
 # General
 
 **QuickPerf annotations are not executed** <details>
-Please check that your test is a [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).
+Check that the test is a [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).
+</details>
+
+**Global annotations are not executed** <details>
+Check that the class implementing `SpecifiableGlobalAnnotations` uses the `org.quickperf` package.
 </details>
 
 **_org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0_ not found**
