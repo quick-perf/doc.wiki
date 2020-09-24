@@ -89,7 +89,7 @@ The annotation is on the test method. It overrides the configuration of the same
 <table>
  <tr>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">JVM</a></h3><i>Heap allocation, profiling, ...</i></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/SQL-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/core-annotations">Core</a></h3><i>Execution time, debugging, ...</i></td>
  </tr>
 </table>
