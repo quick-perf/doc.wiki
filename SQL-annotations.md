@@ -1,6 +1,6 @@
 # 🚩 Table of contents
 
-[How to promote performance and scalability with SQL annotations?](#how-to-promote-performance-and-scalability-with-SQL-annotations)<br>
+[How to promote performance with SQL annotations?](#how-to-promote-performance-with-SQL-annotations)<br>
 
 [Quickstart](#Quickstart)<br>
 
@@ -8,8 +8,8 @@
 
 [Guidelines to use the SQL annotations](#Guidelines-to-use-the-SQL-annotations)
 
-# How to promote performance and scalability with SQL annotations?
-To promote performance and scalability at the beginning of application development, we can
+# How to promote performance with SQL annotations?
+To promote performance at the beginning of application development, we can
 * **Limit JDBC roundtrips**
   * [***Detect N+1 selects***](https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf) by using [@ExpectSelect](./@ExpectSelect), [@ExpectMaxSelect](./@ExpectMaxSelect) or [@DisableSameSelectTypesWithDifferentParamValues](./@DisableSameSelectTypesWithDifferentParamValues)<br> 
   * ***Detect JDBC batching disabled*** by using [@ExpectJdbcBatching](./@ExpectJdbcBatching)
