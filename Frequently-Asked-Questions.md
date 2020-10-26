@@ -14,7 +14,7 @@ Check that the class implementing `SpecifiableGlobalAnnotations` uses the `org.q
 </details>
 
 **_org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0_ not found**
-<details>
+<details open>
 :point_right: <b>Maven</b>
 
 The error message contains `Failure to find org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0 in`.
