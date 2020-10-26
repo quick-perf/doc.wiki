@@ -63,7 +63,7 @@ QuickPerf works with a JDK 1.7+.<br>
 ## Use QuickPerf features
 ### Annotation scopes
 An annotation can have three scopes: **global**, **class**, **method**
-<details>
+<details open>
 <summary>Scope definitions</summary>
 
 * **Global scope** <br>
