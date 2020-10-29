@@ -297,9 +297,11 @@ With the following annotations, the JVM is profiled with the [JDK Flight Recorde
 The profiling content is saved in a _.jfr_ file.
 
 ⚠️ JFR profiling works with 
-* Oracle JDK >= 1.7u40 
-* OpenJDK >= 11
-* [OpenJDK 8 with version >= 8u262](https://bugs.openjdk.java.net/browse/JDK-8239140)
+* OpenJDK JDK >= 11
+* OpenJDK JDK 8 with a version greater than u262/u272 (following vendors) <br>
+  👉 Article from Marcus Hirt giving details: http://hirt.se/blog/?p=1235
+* Oracle JDK >= 1.7u40
+
 
 ## @ProfileJvm
 To profile the JVM with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/JDK_Flight_Recorder) (JFR).<br>
