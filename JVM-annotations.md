@@ -304,7 +304,7 @@ The profiling content is saved in a _.jfr_ file.
 ## @ProfileJvm
 To profile the JVM with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/JDK_Flight_Recorder) (JFR).<br>
 
-The console displays the path to the recording file. You can open this file with Java Mission Control.
+The console displays the path to the recording file. You can open this file with JDK Mission Control.
 
  @ProfileJvm also displays some JVM profiling data (GC times, heap allocation estimation, exception numbers, ...) in standard output.
 
