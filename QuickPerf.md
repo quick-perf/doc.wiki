@@ -43,6 +43,8 @@
 QuickPerf works with a JDK 1.7+.<br>
 
 
+:mega: QuickPerf 1.0.0 is going to be released soon! [1.0.0 documentation](https://github.com/quick-perf/doc/wiki/QuickPerf)
+
 ## Configure
 <table>
  <tr>
