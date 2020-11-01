@@ -47,5 +47,18 @@ repositories {
 
 # JVM
 
+## Is a long time spent doing GC?
+
+The fastest way to answer this question with QuickPerf is to use [ProfileJvm annotation](JVM-annotations#profilejvm).
+This annotation displays the GC time on the console: 
+```
+GARBAGE COLLECTION           
+Total pause     : 1,264 s   
+```
+This information can help choose a heap size, for example, with [HeapSize annotation](JVM-annotations#heapsize), to limit GC duration and test length.
+
 
 # SQL
+
+## How to detect N+1 selects
+Explanations [here](Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf)
