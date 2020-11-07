@@ -110,4 +110,4 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 }
 ```
 
-⚠️ *Reminder: the class implementing `SpecifiableGlobalAnnotations` has to be in org.quickperf package.*
+⚠️ *Reminder: the class implementing `SpecifiableGlobalAnnotations` has to be in the org.quickperf package.*
