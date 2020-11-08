@@ -2,7 +2,7 @@
 
 [What is an N+1 select?](#what-is-an-n1-select)<br>
 
-[Why N+1 selects can lead to a performance problem?](#why-n1-selects-can-lead-to-a-performance-problem)
+[Why can N+1 selects can lead to a performance problem?](#why-can-n1-selects-can-lead-to-a-performance-problem)
 
 [Easily detect N+1 selects with QuickPerf](#easily-detect-n1-selects-with-quickperf)<br>
 
@@ -10,7 +10,7 @@
 
 # What is an N+1 select?
 
-For the following examples, this SQL script was previously executed: 
+For the following examples, the test  executes the following script before the execution of the test method body:
 ```sql
     INSERT INTO TEAM VALUES (1, 'Manchester United');
     INSERT INTO TEAM VALUES (2, 'Atlético de Madrid');
@@ -70,7 +70,7 @@ The following SQL statements are then sent to the database:
     Params:[(2)]
 ```
 
-Because of the default EAGER fetch type, for each player a SELECT statement is executed to retrieve his team.
+Because of the default EAGER fetch type, the Java code sends a SELECT statement to the database to retrieve each player's team.
 
 ## N+1 select with a lazy fetch type...
 
@@ -134,14 +134,14 @@ Each time the `getName()` method is called, a SELECT... FROM Team statement is s
    Params:[(2)]
 ```
 
-# Why N+1 selects can lead to a performance problem?
-*N+1* select antipattern can lead to many JDBC roundtrips in production and JDBC roundtrips are harmful for performance as explained in [this paper](https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/).
+# Why can N+1 selects can lead to a performance problem?
+*N+1* select antipattern can lead to many JDBC roundtrips in production, and JDBC roundtrips are harmful to performance, as explained in [this paper](https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/).
 
-Hereafter, we show that, with the help of QuickPerf, we can quickly detect and fix the the N+1 select antipattern from tests.
+Hereafter, we show that, with the help of QuickPerf, we can quickly detect and fix the N+1 select antipattern from tests.
 
 # Easily detect N+1 selects with QuickPerf
 
-## Add @ExpectSelect on test method
+## Add @ExpectSelect on the test method
 
 We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotation on a test method*** to check the number of executed SELECT statements.
 
@@ -161,7 +161,7 @@ We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotatio
 
 ## Configure @DisableSameSelectTypesWithDifferentParamValues annotation with a global scope
 
-The outcome of an N+1 select is to have the same SELECT statements with different values. We can systematically detect this by configuring ***@DisableSameSelectTypesWithDifferentParamValues annotation with a [global scope](https://github.com/quick-perf/doc/wiki/QuickPerf#annotation-scopes)***. In the previous examples, the N+1 select outcome was to have additional SELECT statements on Team table. These additional SELECT statements are the same apart from the id value of the Team table.
+The outcome of an N+1 select is to have the same SELECT statements with different values. We can systematically detect this by configuring ***@DisableSameSelectTypesWithDifferentParamValues annotation with a [global scope](QuickPerf#annotation-scopes)***. In the previous examples, the N+1 select outcome was to have additional SELECT statements on Team table. These additional SELECT statements are the same apart from the id value of the Team table.
 
 *Configuration of global annotation: this class has to be in org.org.quickperf package*
 ```java
@@ -178,7 +178,7 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 }
 ```
 
-If a test executes several same select types with different parameter values then it will fail.
+If a test executes several same select types with different parameter values, then it will fail.
 
 
 ## Code examples
@@ -195,7 +195,7 @@ The use of QuickPerf to detect N+1 selects in a Spring Boot, a Quarkus or a Micr
 QuickPerf automatically detects that the tested code uses _Hibernate_ or _Spring Data JPA_. When a test is failing possibly due to an N+1 select, QuickPerf proposes ways to fix an N+1 select with _Hibernate_ or _Spring Data JPA_:
 
 ```
-Perhaps you are facing a N+1 select issue
+Perhaps you are facing an N+1 select issue
 	* With Hibernate, you may fix it by using JOIN FETCH
 	                                       or LEFT JOIN FETCH
 	                                       or FetchType.LAZY
