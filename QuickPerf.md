@@ -57,7 +57,7 @@ QuickPerf works with a JDK 1.7+.<br>
  <tr>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut</h3> <i><b>Preview</b></i></a></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples/tree/master/quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
  </tr>
  <tr>
     </tr>
