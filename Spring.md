@@ -8,7 +8,7 @@
 ## QuickPerfSpringRunner
 **QuickPerfSpringRunner** adds QuickPerf features to *SpringRunner* (also called *SpringJUnit4ClassRunner*). <br>
 
-To use it, following your Spring version, you have to add one of the dependencies below.
+To use it, following your Spring version, please add one of the dependencies below.
 
 **Spring 5**
 ```xml
