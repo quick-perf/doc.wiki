@@ -91,7 +91,7 @@ See the code of [this repository](https://github.com/quick-perf/quickperf-exampl
 
 ## Configure your project for QuickPerf JUnit 5
 
-Please follow the instructions described in [this page](https://github.com/quick-perf/doc/wiki/JUnit-5) to can use [JVM](https://github.com/quick-perf/doc/wiki/JVM-annotations) and [core](https://github.com/quick-perf/doc/wiki/Core-annotations) annotations.
+Please follow the instructions described on [this page](https://github.com/quick-perf/doc/wiki/JUnit-5) to can use [JVM](https://github.com/quick-perf/doc/wiki/JVM-annotations) and [core](https://github.com/quick-perf/doc/wiki/Core-annotations) annotations.
 
 See the instructions described below to be able to use SQL annotations. 
 
