@@ -49,13 +49,14 @@ QuickPerf works with a JDK 1.7+.<br>
 ## Configure
 <table>
  <tr>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-5">JUnit 5</a></h3></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/TestNG">TestNG</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">Clickable links<br />in your IDE</a></h3></td>
+   </td>
  </tr>
  <tr>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
+    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">Clickable links<br />in your IDE</a></h3>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut</h3> <i><b>Preview</b></i></a></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples/tree/master/quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
  </tr>
