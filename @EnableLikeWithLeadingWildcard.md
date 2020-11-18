@@ -1,4 +1,4 @@
-Cancels behavior of [@DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWildcard).
+Cancels behavior of [DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWildcard) annotation.
 
 ### :wrench: Elements 
 |Name     |Type    | Meaning                                         | Default value  |

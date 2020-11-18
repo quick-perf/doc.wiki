@@ -13,3 +13,4 @@ After that, you can use [core](https://github.com/quick-perf/doc/wiki/Core-annot
 Project examples:
 * [JVM & TestNG](https://github.com/quick-perf/quickperf-examples/tree/master/jvm-testng)
 * [Hibernate & TestNG](https://github.com/quick-perf/quickperf-examples/tree/master/hibernate-testng)
+

@@ -1,4 +1,4 @@
-Cancels behavior of [@DisableExactlySameSelects](#DisableExactlySameSelects).
+Cancels behavior of [@DisableSameSelects](#DisableSameSelects).
 
 ### :wrench: Elements 
 |Name     |Type    | Meaning                                    | Default value  |

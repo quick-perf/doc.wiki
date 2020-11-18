@@ -5,13 +5,28 @@ If you don't find the answer to your question, please explore the documentation 
 
 # General
 
-## QuickPerf annotations are not executed
-Check that the test is a [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).
+## Why use QuickPerf?
+ Explanations [here](Why-use-QuickPerf).
 
-## Global annotations are not executed
+## QuickPerf annotations seem not executed
+Check that the test is a [QuickPerf test](QuickPerf-test).
+
+## Global annotations seem not executed
 Check that the class implementing `SpecifiableGlobalAnnotations` uses the `org.quickperf` package.
 
-💡 [What is a global annotation?](https://github.com/quick-perf/doc/wiki/QuickPerf#annotation-scopes)
+💡 [What is a global annotation?](QuickPerf#annotation-scopes)
+
+# JVM
+
+## Is a long time spent doing GC?
+
+The fastest way to answer this question with QuickPerf is to use [ProfileJvm annotation](JVM-annotations#profilejvm).
+This annotation displays the GC time on the console: 
+```
+GARBAGE COLLECTION           
+Total pause     : 1,264 s   
+```
+This information can help choose a heap size, for example, with [HeapSize annotation](JVM-annotations#heapsize), to limit GC duration and test length.
 
 ## _org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0_ not found
 :point_right: <b>Maven</b>
@@ -43,20 +58,6 @@ repositories {
 	maven { url 'https://adoptopenjdk.jfrog.io/adoptopenjdk/jmc-libs' }
 } 
 ```
-
-
-# JVM
-
-## Is a long time spent doing GC?
-
-The fastest way to answer this question with QuickPerf is to use [ProfileJvm annotation](JVM-annotations#profilejvm).
-This annotation displays the GC time on the console: 
-```
-GARBAGE COLLECTION           
-Total pause     : 1,264 s   
-```
-This information can help choose a heap size, for example, with [HeapSize annotation](JVM-annotations#heapsize), to limit GC duration and test length.
-
 
 # SQL
 

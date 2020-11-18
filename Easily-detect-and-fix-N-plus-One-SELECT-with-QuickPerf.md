@@ -135,7 +135,7 @@ Each time the `getName()` method is called, a SELECT... FROM Team statement is s
 ```
 
 # Why can N+1 selects can lead to a performance problem?
-*N+1* select antipattern can lead to many JDBC roundtrips in production, and JDBC roundtrips are harmful to performance, as explained in [this paper](https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/).
+*N+1* select antipattern can lead to many JDBC roundtrips in production, and JDBC roundtrips are harmful to performance, as explained in [this article](https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/).
 
 Hereafter, we show that, with the help of QuickPerf, we can quickly detect and fix the N+1 select antipattern from tests.
 
@@ -161,10 +161,22 @@ We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotatio
 
 ## Configure @DisableSameSelectTypesWithDifferentParamValues annotation with a global scope
 
-The outcome of an N+1 select is to have the same SELECT statements with different values. We can systematically detect this by configuring ***@DisableSameSelectTypesWithDifferentParamValues annotation with a [global scope](QuickPerf#annotation-scopes)***. In the previous examples, the N+1 select outcome was to have additional SELECT statements on Team table. These additional SELECT statements are the same apart from the id value of the Team table.
+The outcome of an N+1 select may be to get the same SELECT statements with different values. In the previous examples, the N+1 select outcome was to have additional SELECT statements on Team table. These other SELECT statements are the same apart from the id value of the Team table.
 
-*Configuration of global annotation: this class has to be in org.org.quickperf package*
+
+We can systematically detect this pattern by configuring ***@DisableSameSelectTypesWithDifferentParamValues annotation with a [global scope](QuickPerf#annotation-scopes)***: 
+
 ```java
+package org.quickperf;
+
+import org.quickperf.config.SpecifiableGlobalAnnotations;
+
+import java.lang.annotation.Annotation;
+import java.util.Arrays;
+import java.util.Collection;
+
+import static org.quickperf.sql.annotation.SqlAnnotationBuilder.*;
+
 public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 
     public Collection<Annotation> specifyAnnotationsAppliedOnEachTest() {
@@ -177,9 +189,10 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 
 }
 ```
+⚠️ *The class implementing `SpecifiableGlobalAnnotations` has to be in the `org.quickperf` package.*
+
 
 If a test executes several same select types with different parameter values, then it will fail.
-
 
 ## Code examples
 

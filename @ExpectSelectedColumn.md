@@ -1,6 +1,6 @@
 Verifies the number of selected columns. <br>
 
-💡 **_[Why limit the number of selected columns?](https://github.com/quick-perf/doc/wiki/Why-limit-the-number-of-selected-columns)_**
+💡 **_[Why limit the number of selected columns?](Why-limit-the-number-of-selected-columns)_**
 
 ### :wrench: Elements 
 |Name     |Type | Meaning                     | Default value  |

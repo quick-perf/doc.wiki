@@ -1,5 +1,7 @@
 With this annotation, the test will fail if the number of updated columns is greater than expected.
 
+See also the [ExpectUpdatedColumn](./@ExpectUpdatedColumn) annotation.
+
 ### :wrench: Elements 
 |Name       |Type | Meaning                             | Default value  |
 | --------  |:---:|:----------------------------------:|:--------------:|

@@ -1,6 +1,6 @@
 With this annotation, the test will fail if the number of returned columns is greater than expected.
 
-💡 **_[Why limit the number of selected columns?](https://github.com/quick-perf/doc/wiki/Why-limit-the-number-of-selected-columns)_**
+💡 **_[Why limit the number of selected columns?](Why-limit-the-number-of-selected-columns)_**
 
 ### :wrench: Elements 
 |Name       |Type | Meaning                             | Default value  |

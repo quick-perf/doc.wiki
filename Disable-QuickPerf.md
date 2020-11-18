@@ -1,2 +1,2 @@
-To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM or use [some core annotations](https://github.com/quick-perf/doc/wiki/core-annotations) (@DisableQuickPerf, @FunctionalIteration, 
+To disable QuickPerf features you can pass *-DdisableQuickPerf=true* to your JVM or use [some core annotations](core-annotations) (@DisableQuickPerf, @FunctionalIteration, 
 @DisableGlobalAnnotations).

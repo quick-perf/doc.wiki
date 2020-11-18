@@ -20,7 +20,7 @@
     <img alt="@QuickPerf" src="https://img.shields.io/twitter/url?label=Twitter&style=social&url=https%3A%2F%2Ftwitter.com%2Fquickperf">
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions">
+  <a href="Frequently-Asked-Questions">
       :question:
   </a> 
   &nbsp;&nbsp;
@@ -42,23 +42,20 @@
 
 QuickPerf works with a JDK 1.7+.<br>
 
-**This is 1.0.0 RC 7 documentation.**
-
-:mega: **QuickPerf 1.0.0 is going to be released soon, [see 1.0.0 documentation](https://github.com/jeanbisutti/quick-perf-doc-1.0/wiki/QuickPerf)**
 
 ## Configure
 <table>
  <tr>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Spring">Spring</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-4">JUnit 4</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JUnit-5">JUnit 5</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/TestNG">TestNG</a></h3></td>
+    <td align="center"><h3><a href="./Spring">Spring</a></h3></td>
+    <td align="center"><h3><a href="./JUnit-4">JUnit 4</a></h3></td>
+    <td align="center"><h3><a href="./JUnit-5">JUnit 5</a></h3></td>
+    <td align="center"><h3><a href="./TestNG">TestNG</a></h3></td>
    </td>
  </tr>
  <tr>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut</h3> <i><b>Preview</b></i></a></td>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples/tree/master/quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
- <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Have-clickable-links-in-your-IDE">IDE<br/>clickable<br/>links</a></h3>
+ <td align="center"><h3><a href="https:./Have-clickable-links-in-your-IDE">IDE<br/>clickable<br/>links</a></h3>
  </tr>
  <tr>
     </tr>
@@ -71,7 +68,7 @@ An annotation can have three scopes: **global**, **class**, **method**
 <summary>Scope definitions</summary>
 
 * **Global scope** <br>
-The annotation applies on each [QuickPerf test](https://github.com/quick-perf/doc/wiki/QuickPerf-test).<br>
+The annotation applies to each [QuickPerf test](QuickPerf-test).<br>
 To configure global scope annotations, create a class implementing `SpecifiableGlobalAnnotations` interface in an `org.quickperf` package.  <br>
 `CoreAnnotationBuilder`, `SqlAnnotationBuilder`, and `JvmAnnotationBuilder`are available to help to build global scope annotations.
 * **Class scope** <br>
@@ -82,15 +79,15 @@ The annotation is on the test method. It overrides the configuration of the same
 </details>
 <br/>
 
-💡 **[Examples illustrating how annotation scopes work](https://github.com/quick-perf/doc/wiki/Example-illustrating-how-annotation-scopes-work)**
+💡 **[Examples illustrating how annotation scopes work](./Example-illustrating-how-annotation-scopes-work)**
 
 ### Annotations
 
 <table>
  <tr>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/JVM-annotations">JVM</a></h3><i>Heap allocation, profiling, ...</i></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/SQL-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/core-annotations">Core</a></h3><i>Execution time, debugging, ...</i></td>
+    <td align="center"><h3><a href="./JVM-annotations">JVM</a></h3><i>Heap allocation, profiling, ...</i></td>
+    <td align="center"><h3><a href="./SQL-annotations">SQL</a></h3><i>N+1 select, JDBC batching disabled, ...</i></td>
+    <td align="center"><h3><a href="./core-annotations">Core</a></h3><i>Execution time, debugging, ...</i></td>
  </tr>
 </table>
 
@@ -98,15 +95,16 @@ The annotation is on the test method. It overrides the configuration of the same
 
 <table>
  <tr>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf">Detect and fix N+1 select</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Disable-QuickPerf">Disable QuickPerf</a></h3></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/doc/wiki/Create-an-annotation">Create an annotation</a></h3></td>
+    <td align="center"><h3><a href="./Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf">Detect and fix N+1 select</a></h3></td>
+    <td align="center"><h3><a href="./Limit-console-verbosity">Limit console verbosity</a></h3></td>
+    <td align="center"><h3><a href="./Disable-QuickPerf">Disable QuickPerf</a></h3></td>
+    <td align="center"><h3><a href="./Create-an-annotation">Create an annotation</a></h3></td>
  </tr>
 </table>
 
 ## Frequently Asked questions
 
-The answer to your question may be [here](https://github.com/quick-perf/doc/wiki/Frequently-Asked-Questions).
+The answer to your question may be [here](./Frequently-Asked-Questions).
 
 ## Project examples
 [QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)<br/><br/>

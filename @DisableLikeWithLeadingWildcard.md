@@ -1,3 +1,9 @@
-Verifies that SQL statements do not contain LIKE with leading wildcard (% or _).<br>
-You can read this [paper](https://use-the-index-luke.com/sql/where-clause/searching-for-ranges/like-performance-tuning) explaining why LIKE with leading wildcard could be a bad idea in term of performance.<br>
-A code sent to the database with a like operator with leading wildcard may be fast in a test having a few data but very slow with the data volume of production.
+Verifies that SQL statements do not contain a LIKE with a leading wildcard (% or _). If so, the test will fail. 
+
+You can read this [article](https://use-the-index-luke.com/sql/where-clause/searching-for-ranges/like-performance-tuning) explaining why a LIKE with a leading wildcard could be a bad idea for performance.
+
+We recommend configuring _DisableLikeWithLeadingWildcard_ annotation with a [global scope](QuickPerf#annotation-scopes). You can disable the global scope _DisableLikeWithLeadingWildcard_ by adding [_EnableLikeWithLeadingWildcard_](./@EnableLikeWithLeadingWildcard) annotation on specific methods.
+
+
+
+

@@ -9,17 +9,18 @@
 &nbsp;  &nbsp; [@HeapSize](#heapsize) &nbsp;|&nbsp; [@Xms](#xms) &nbsp;|&nbsp;[@Xmx](#xmx) &nbsp;|&nbsp; [@UseGC](#usegc)  &nbsp;|&nbsp; [@EnableGcLogging](#enablegclogging) &nbsp;|&nbsp; [@JvmOptions](#jvmoptions)
 
 
-[Verifies heap allocation](#Verifies-heap-allocation) <br>
+[Verify heap allocation](#Verify-heap-allocation) <br>
 &nbsp;  &nbsp; [@MeasureHeapAllocation](#measureheapallocation) &nbsp;|&nbsp;[@ExpectMaxHeapAllocation](#expectmaxheapallocation) &nbsp;|&nbsp; [@ExpectNoHeapAllocation](#expectnoheapallocation)
 
 [Dump the heap](#dump-the-heap) <br>
 
-[Verifies resident set size (RSS)](#Verifies-resident-set-size-rss) <br>
+[Verify resident set size (RSS)](#Verify-resident-set-size-rss) <br>
 &nbsp;  &nbsp; [@MeasureRSS](#measurerss) &nbsp;|&nbsp; [@ExpectMaxRSS](#expectmaxrss)
 
 [Profile or check your JVM](#Profile-or-check-your-JVM) <br>
 &nbsp;  &nbsp; [@ProfileJvm](#profilejvm) &nbsp;|&nbsp; [@ExpectNoJvmIssue](#expectnojvmissue)
 
+[Global JVM annotations](#Global-JVM-annotations) <br>
 
 [Test examples](#Test-examples)
 
@@ -50,7 +51,8 @@ JVM OPTIONS
 
 # Configure your test JVM
 ## @HeapSize
-With this annotation, the test is executed in a specific JVM having the given heap size.
+This annotation makes the test executed in a specific JVM with the given heap size.
+
 ### :wrench: Elements
 |Name      |Type           | Meaning                  |
 | -------- |:--------------:|--------------------------|
@@ -61,10 +63,10 @@ With this annotation, the test is executed in a specific JVM having the given he
    @HeapSize(value = 20, unit = AllocationUnit.MEGA_BYTE)
   ```
 
-### :bulb: [Fixing maximum heap size as a threshold test](https://github.com/quick-perf/doc/wiki/Fixing-maximum-heap-size-as-a-threshold-test)
+### :bulb: [Fixing maximum heap size as a threshold test](Fixing-maximum-heap-size-as-a-threshold-test)
 
 ## @Xms
-With this annotation, the test is executed in a specific JVM having the given initial and minimum heap size value.
+This annotation makes the test executed in a specific JVM having the given initial and minimum heap size value.
 ### :wrench: Elements
 |Name      |Type           | Meaning                            |
 | -------- |:--------------:|------------------------------------|
@@ -75,7 +77,8 @@ With this annotation, the test is executed in a specific JVM having the given in
    @Xms(value = 20, unit = AllocationUnit.MEGA_BYTE)
   ```
 ## @Xmx
-With this annotation, the test is executed in a specific JVM having the given maximum heap size value.
+This annotation  annotation makes the test executed in a specific JVM having the given maximum heap size value.
+
 ### :wrench: Elements
 |Name      |Type           | Meaning                 |
 | -------- |:--------------:|-------------------------|
@@ -86,11 +89,11 @@ With this annotation, the test is executed in a specific JVM having the given ma
    @Xmx(value = 20, unit = AllocationUnit.MEGA_BYTE)
   ```
 
-### :bulb: [Fixing maximum heap size as a threshold test](https://github.com/quick-perf/doc/wiki/Fixing-maximum-heap-size-as-a-threshold-test)
+### :bulb: [Fixing maximum heap size as a threshold test](Fixing-maximum-heap-size-as-a-threshold-test)
 
 ## @UseGC 
 
-To specify a GC type.
+This annotation makes the test executed in a specific JVM with the given Garbage Collector (GC).
 
 ### :wrench: Elements
 |Name      |Type                       | Meaning    | Default value |
@@ -110,9 +113,9 @@ The following GC types are available:
 
 ## @EnableGcLogging
 
-To enable GC logging.
+This annotation enables GC logging.
 
-The path of the GC log file is displayed in the console:
+The path of the GC log file is displayed on the console:
 ```
 GC log file: C:\Users\JEANBI~1\AppData\Local\Temp\QuickPerf-1127741195724299919\gc.log
 ```
@@ -124,7 +127,7 @@ This file can be analysed with the help of a GC log analyzer:
 * ...
 
 ## @JvmOptions
-With this annotation, the test is executed in a specific JVM having the given JVM options.
+This annotation makes the test executed in a specific JVM having the given JVM options.
 
 A [tool](https://chriswhocodes.com/vm-options-explorer.html) developed by [Chris Newland](https://github.com/chriswhocodes) can be used to explore the available JVM options.
 
@@ -133,21 +136,20 @@ A [tool](https://chriswhocodes.com/vm-options-explorer.html) developed by [Chris
 | -------- |:--------------:|:-------------:|
 | value    | String           |JVM options  |
 
-# Verifies heap allocation
+# Verify heap allocation
 The following annotations use ByteWatcher under the hood:
 * https://github.com/danielshaya/ByteWatcher
 * https://www.javaspecialists.eu/archive/Issue232.html
 
 ⚠️  *They measure heap allocation of the test method thread*.
 
-You can  for example use @MeasureHeapAllocation and @ExpectMaxHeapAllocation to check the heap allocation cost of a large data structure (containing 1 000 000 elements for example) .<br>
+For example, you can use _MeasureHeapAllocation_ and _ExpectMaxHeapAllocation_ annotations to check the heap allocation cost of a large data structure (e.g., 1 000 000 elements).
 
-@ExpectNoHeapAllocation can be used to Verifies that the tested code does not allocate on heap.
-
+You can use _ExpectNoHeapAllocation_ annotation to verify that the tested code does not allocate on the heap.
 
 ## @MeasureHeapAllocation
-You can measure heap allocation with this annotation. <br><br>
-The measured allocation is displayed in the console.
+
+This annotation measures the heap allocation of the test method thread and displays it on the console.
 
 ### :wrench: Elements
 |Name      |Type           | Meaning                  | Default value |
@@ -162,9 +164,6 @@ public class ClassWithMethodAnnotatedWithMeasureAllocation {
 
     @MeasureHeapAllocation
     @JvmOptions("-XX:+UseCompressedOops -XX:+UseCompressedClassPointers")
-    // Heap allocation value depends on UseCompressedOops and UseCompressedClassPointers.
-    // QuickPerf works with JDK >= 7u40 where UseCompressedOops is enabled by default.
-    // UseCompressedClassPointers was introduced in JDK 8 and is enabled by default.
     @Test
     public void array_list_with_size_100_should_allocate_440_bytes() {
         // java.util.ArrayList: 24 bytes
@@ -207,7 +206,8 @@ public class TestClass {
 ```
 
 ## @ExpectMaxHeapAllocation
-With this annotation, the test will fail if heap allocation is greater than expected.
+
+This annotation makes the test fail if the heap allocation of the test method thread is greater than expected.
 
 ### :wrench: Elements
 |Name      |Type           | Meaning          | 
@@ -224,7 +224,7 @@ With this annotation, the test will fail if heap allocation is greater than expe
     }
   ```
 ## @ExpectNoHeapAllocation
-With this annotation, the test will fail if heap allocation is detected.
+This annotation makes the test fail if the test thread allocates on the heap.
 
 # Dump the heap
 
@@ -264,13 +264,12 @@ Console:
 👉 C:\Users\UserName\heap-dump.hprof
 ```
 
-# Verifies resident set size (RSS)
+# Verify resident set size (RSS)
 
 ## @MeasureRSS
 
 You can measure the [Resident Set Size (RSS)](https://en.wikipedia.org/wiki/Resident_set_size) with this annotation. <br><br>
-The measured RSS is displayed in the console.
-
+The measured RSS is displayed on the console.
 
 ⚠️ _Today this annotation only woks on Linux. You can work on this [issue](https://github.com/quick-perf/quickperf/issues/56) to make the RSS annotations work on MacOS._
 
@@ -281,7 +280,7 @@ The measured RSS is displayed in the console.
 
 ## @ExpectMaxRSS
 
-With this annotation, the test will fail if the [Resident Set Size (RSS)](https://en.wikipedia.org/wiki/Resident_set_size)   is greater than expected.
+This annotation will make the test fail if the [Resident Set Size (RSS)](https://en.wikipedia.org/wiki/Resident_set_size)is greater than expected.
 
 ⚠️ _Today this annotation only woks on Linux. You can work on this [issue](https://github.com/quick-perf/quickperf/issues/56) to make the RSS annotations work on MacOS._
 
@@ -292,7 +291,19 @@ With this annotation, the test will fail if the [Resident Set Size (RSS)](https:
 | unit     | AllocationUnit |RAM unit   |
 
 # Profile or check your JVM
-With the following annotations, the JVM is profiled with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/JDK_Flight_Recorder) (JFR), an event recorder built into the JVM.
+
+To be able to use the [ProfileJvm](#profilejvm) and [ExpectNoJvmIssue](#expectnojvmissue) annotations, you must add the following dependency:
+```xml
+<dependency>
+   <groupId>org.quickperf</groupId>
+   <artifactId>quick-perf-jfr-annotations</artifactId>
+   <version>1.0.0</version>
+   <scope>test</scope>
+</dependency>
+```
+If you get an org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0 not found issue, read [this](Frequently-Asked-Questions#orgopenjdkjmcflightrecorderrulesjdkpom700-not-found) to fix it.
+
+With these annotations, the JVM is profiled with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/JDK_Flight_Recorder) (JFR), an event recorder built into the JVM.
 
 The profiling content is saved in a _.jfr_ file.
 
@@ -308,7 +319,7 @@ To profile the JVM with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/
 
 The console displays the path to the recording file. You can open this file with JDK Mission Control.
 
- @ProfileJvm also displays some JVM profiling data (GC times, heap allocation estimation, exception numbers, ...) in standard output.
+_ProfileJvm_ annotation also displays some JVM profiling data (GC times, heap allocation estimation, exception numbers, ...) in standard output.
 
 ### :bulb: Where to find Java Mission Control (JMC)?
 
@@ -404,6 +415,12 @@ then you can increase the stack depth value in this way:
 |Name      |Type           | Meaning           | Default value |
 | -------- |:--------------:|:-----------------:|:-------------:|
 | score    | int            |Rule score (<=100) |      60       |
+
+# Global JVM annotations
+
+Annotations with a [global scope](QuickPerf#annotation-scopes) apply to each test.
+
+`org.quickperf.jvm.annotation.JvmAnnotationBuilder` and `org.quickperf.jvm.jfr.annotation.JfrAnnotationBuilder` help to configure JVM annotations with a global scope.
 
 # Test examples
 [With JUnit 4](https://github.com/quick-perf/quickperf-examples/tree/master/jvm-junit4)<br><br>
