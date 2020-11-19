@@ -42,6 +42,7 @@
 
 QuickPerf works with a JDK 1.7+.<br>
 
+<h3>🚀&nbsp;&nbsp;<a href="./Spring">Releases</a></h3>
 
 ## Configure
 <table>
