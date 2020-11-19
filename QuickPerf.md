@@ -40,9 +40,9 @@
 
 ---
 
-QuickPerf works with a JDK 1.7+.<br>
-
 <h3>🚀&nbsp;<a href="https://github.com/quick-perf/quickperf/releases">Releases</a></h3>
+
+QuickPerf works with a JDK 1.7+.<br>
 
 ## Configure
 <table>
