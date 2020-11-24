@@ -321,7 +321,7 @@ The console displays the path to the recording file. You can open this file with
 
 _ProfileJvm_ annotation also displays some JVM profiling data (GC times, heap allocation estimation, exception numbers, ...) in standard output.
 
-### :bulb: [Where to find JDK Mission Control (JMC)?](./Where-to-find-JDK-Mission-Control-(JMC).)
+:bulb: [Where to find JDK Mission Control (JMC)?]Where-to-find-JDK-Mission-Control-(JMC).)
 
 ### :mag_right: Example
 ```
