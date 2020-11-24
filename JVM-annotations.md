@@ -321,26 +321,14 @@ The console displays the path to the recording file. You can open this file with
 
 _ProfileJvm_ annotation also displays some JVM profiling data (GC times, heap allocation estimation, exception numbers, ...) in standard output.
 
-### :bulb: Where to find Java Mission Control (JMC)?
-
-There are several ways to get JMC:
-* A _jmc_ executable is available in the _bin_ folder of some Oracle JDK (10   >= version >= 1.7u40)
-* With [Oracle](https://jdk.java.net/jmc/)
-* With Azul [Zulu Mission Control](https://www.azul.com/products/zulu-mission-control/)
-* With [Liberica Mission Control](http://www.google.com/search?q=Download+Liberica+Mission+Control)
-* With Red Hat,
-```
- yum install rh-jmc
-```
-
-* The last JMC release can be found [here (AdoptOpenJDK)](https://adoptopenjdk.net/jmc.html) 
+### :bulb: [Where to find JDK Mission Control (JMC)?](./Where-to-find-JDK-Mission-Control-(JMC).)
 
 ### :mag_right: Example
 ```
-[QUICK PERF] JVM was profiled with Java Flight Recorder (JFR).
+[QUICK PERF] JVM was profiled with JDK Flight Recorder (JFR).
 The recording file is available here: C:\Users\JEANBI~1\AppData\Local\Temp\QuickPerf-9292511997956298899\jvm-profiling.jfr
-You can open it with Java Mission Control (JMC).
-Where to find Java Mission Control? 👉 https://tinyurl.com/find-jmc
+You can open it with JDK Mission Control (JMC).
+Where to find JDK Mission Control? 👉 https://tinyurl.com/find-jmc
 ```
 
 ```
