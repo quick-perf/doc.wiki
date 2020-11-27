@@ -13,7 +13,7 @@
 
 You can use JUnit 5 and QuickPerf [BOM files](https://dzone.com/articles/the-bill-of-materials-in-maven).
 
-In the case of Maven, you can use the following dependency management:
+In the case of Maven, you can add the following dependency management:
 
 ```xml
  <dependencyManagement>
@@ -36,7 +36,23 @@ In the case of Maven, you can use the following dependency management:
  </dependencyManagement>
 ```
 
-Then, add the following QuickPerf dependency in your POM file:
+The following JUnit 5 dependencies are required: 
+```xml
+  <dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-engine</artifactId>
+    <scope>test</scope>
+  </dependency>
+  <dependency>
+     <groupId>org.junit.platform</groupId>
+     <artifactId>junit-platform-launcher</artifactId>
+     <scope>test</scope>
+  </dependency>
+```
+If you get a `java.lang.NoClassDefFoundError: org/junit/platform/launcher/core/LauncherDiscoveryRequestBuilder`, then the `junit-platform-launcher `dependency is missing.
+
+
+You also need the following QuickPerf dependency:
 ```xml
  <dependency>
      <groupId>org.quickperf</groupId>
