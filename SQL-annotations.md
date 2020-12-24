@@ -62,9 +62,6 @@ For example, QuickPerf displays the following message when an N+1 select is pres
 
 [Apply SQL annotations on methods](#apply-sql-annotations-on-test-methods)<br>
 
-[Test early, test often](#test-early-test-often)<br>
-
-
 ## Configure global annotations
 
 You may want to quickly promote performance without adding some SQL annotations on each test method. Or let's suppose that you add QuickPerf to an application having automatic tests. 
