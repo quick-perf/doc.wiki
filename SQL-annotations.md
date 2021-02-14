@@ -84,7 +84,7 @@ A _SqlAnnotationBuilder_ class allows you to configure SQL global annotations ea
 
 ### :mag_right: Java code of recommended SQL global annotations
 
-⚠ The class implementing `SpecifiableGlobalAnnotations` has to be in the `org.quickperf package`.*
+⚠ The class implementing `SpecifiableGlobalAnnotations` has to be in the `org.quickperf` package.
 
 ```java
 package org.quickperf;
