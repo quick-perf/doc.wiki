@@ -26,7 +26,7 @@ To promote performance at the beginning of application development, you can
   * **Spot long queries** with [@ExpectMaxQueryExecutionTime](./@ExpectMaxQueryExecutionTime)
   * **Avoid SQL statements without bind parameters**. Detect them by using [@DisableQueriesWithoutBindParameters](./@DisableQueriesWithoutBindParameters)
   * **Avoid SQL statements having a LIKE pattern starting with a wildcard**. Identify them by using [@DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWildcard)
-
+* **Avoid database connection leaks** by using [@ExpectNoConnectionLeak](./@ExpectNoConnectionLeak)
 * ...
 
 
@@ -72,12 +72,13 @@ We recommend configuring the following SQL global annotations:
 
 |Annotation                                                                                          |Short description                                              |
 | ---------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
-|[@DisableSameSelectTypesWithDifferentParamValues](./@DisableSameSelectTypesWithDifferentParamValues)| Disable same SELECT statements with different parameter values => **_[N+1 select detection]((Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf))_**|
+|[@DisableSameSelectTypesWithDifferentParamValues](./@DisableSameSelectTypesWithDifferentParamValues)| Disables same SELECT statements with different parameter values => **_[N+1 select detection]((Easily-detect-and-fix-N-plus-One-SELECT-with-QuickPerf))_**|
 |[@ExpectJdbcBatching](./@ExpectJdbcBatching)                                                        | JDBC batching is enabled                                      |
 |[@ExpectMaxQueryExecutionTime](./@ExpectMaxQueryExecutionTime)                                      | Max query execution time                                      |
 |[@DisableStatements](./@DisableStatements)                                                          | Disables java.sql.Statement                                   |
 |[@DisableQueriesWithoutBindParameters](./@DisableQueriesWithoutBindParameters)                      | Disables queries without bind variables                       |
-|[@DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWildcard)                                | Disable like with leading wildcard                            |
+|[@DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWildcard)                                | Disables like with leading wildcard                            |
+|[@ExpectNoConnectionLeak](./@ExpectNoConnectionLeak)                                                | Detects database connection leaks                              |
 
 A _SqlAnnotationBuilder_ class allows you to configure SQL global annotations easily.
 
@@ -121,6 +122,8 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
               , disableStatements()
 
               , disableQueriesWithoutBindParameters()
+              
+              , expectNoConnectionLeak()
 
         );
 
@@ -236,6 +239,10 @@ Several project examples combining Testcontainers and QuickPerf are available [h
             <td> <a href="./@DisableQueriesWithoutBindParameters">@DisableQueriesWithoutBindParameters</a> </td>
             <td> <a href="./@EnableQueriesWithoutBindParameters">@EnableQueriesWithoutBindParameters</a> </td>
        </tr>
+       <tr>
+            <td> <a href="./@ExpectNoConnectionLeak">@ExpectNoConnectionLeak</a> </td>
+            <td> <a href="./@AnalyzeSql">@AnalyzeSql</a> </td>
+       </tr>            
     </tbody>
 </table>
 
@@ -298,4 +305,6 @@ You can also use [@DisplayAppliedAnnotations](Core-annotations#DisplayAppliedAnn
 |[@EnableLikeWithLeadingWildcard](./@EnableLikeWithLeadingWildcard)             | Enables like with leading wildcard     |
 |[@DisableQueriesWithoutBindParameters](./@DisableQueriesWithoutBindParameters) | Disables queries without bind variables|
 |[@EnableQueriesWithoutBindParameters](./@EnableQueriesWithoutBindParameters)   | Enables queries without bind variables |
-
+|[@ExpectNoConnectionLeak](./@ExpectNoConnectionLeak)                           | Detects database connection leaks      |     
+|[@ProfileConnection](./@ProfileConnection)                                     | Profiles connection                    |                        
+|[@AnalyzeSql](./@AnalyzeSql)                                                   | Builds an analysis of the SQL executed in the test method |
