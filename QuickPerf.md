@@ -44,6 +44,8 @@
 
 QuickPerf works with a JDK 1.7+.<br>
 
+:speaker: ***New QuickPerf project for Spring Boot applications! [QuickPerf Live](https://github.com/quick-perf/quickperf-live#quickperf-live)***
+
 ## Configure
 <table>
  <tr>
