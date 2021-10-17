@@ -4,7 +4,7 @@
 
 ><h3>QuickPerf is a testing library for Java to quickly evaluate and improve performance-related properties</h3>
 
-<h2 align="center"><a href="https://quickperf.io"><strong>quickperf.io</strong></a></h2>
+<h3 align="center"><a href="https://quickperf.io"><strong>quickperf.io</strong></a></h3>
 
 ---
 <p align="center">
