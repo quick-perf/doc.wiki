@@ -4,6 +4,8 @@
 
 ><h3>QuickPerf is a testing library for Java to quickly evaluate and improve performance-related properties</h3>
 
+<h2 align="center"><a href="https://quickperf.io"><strong>quickperf.io</strong></a></h2>
+
 ---
 <p align="center">
   <a href="https://search.maven.org/search?q=org.quickperf">
@@ -16,12 +18,6 @@
          alt = "License">
   </a>
   &nbsp;&nbsp;
-  <a href="https://quickperf.io"><strong>quickperf.io</strong></a>
-  &nbsp;&nbsp;
-  <a href="https://twitter.com/quickperf">       
-    <img alt="@QuickPerf" src="https://img.shields.io/twitter/url?label=Twitter&style=social&url=https%3A%2F%2Ftwitter.com%2Fquickperf">
-  </a>
-  &nbsp;&nbsp;
   <a href="Frequently-Asked-Questions">
       :question:
   </a> 
@@ -30,14 +26,6 @@
      <img src="https://img.shields.io/gitter/room/quick-perf/quickperf?color=orange"
           alt = "Gitter">
   </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/quick-perf/quickperf">
-  :octocat:
-  </a>
- &nbsp;&nbsp;
-  <a href="https://www.youtube.com/playlist?list=PLyRtZQwOxA6ekhEr2H2nNV42ZLD8OkPEx">
-:tv:
-  </a>   
 <p align="center">
 
 ---
