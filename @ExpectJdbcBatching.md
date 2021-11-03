@@ -9,7 +9,7 @@ You may sometimes think that you are using JDBC batching, but in fact, you are n
 | -------- |:---:|:-----------------:|:--------------:|
 | batchSize| int |JDBC batch size   |      -         |
 
-batchSize is optional. With no given batch size value, the annotation checks that insert, delete, and update statements are processed through  JDBC batches, but the annotation does not check the batch size.
+batchSize is optional. With no given batch size value, the annotation checks that insert, delete, and update statements are processed through  JDBC batches without verifying the batch size.
 
 A 0 batch size means that JDBC batching is disabled.
 
