@@ -141,6 +141,10 @@ Hereafter, we show that, with the help of QuickPerf, we can quickly detect and f
 
 # Easily detect N+1 selects with QuickPerf
 
+## Use QuickPerf live for Spring Boot applications
+[QuickPerf live](https://github.com/quick-perf/quickperf-live#quickperf-live) can generate QuickPerf tests that reproduce and detect N+1 select.
+
+
 ## Add @ExpectSelect on the test method
 
 We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotation on a test method*** to check the number of executed SELECT statements.
