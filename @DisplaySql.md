@@ -1,5 +1,7 @@
 This annotation displays on the console the SQL statements produced during the test execution.<br>
 
-Compared to [DisplaySqlOfTestMethodBody](./@DisplaySqlOfTestMethodBody) annotation, _DisplaySql_ also displays SQL statements before (JUnit 4: @Before, @BeforeClass) and after (JUnit 4: @After, @AfterClass) the execution of the test method body. <br>
+Compared to [DisplaySqlOfTestMethodBody](./@DisplaySqlOfTestMethodBody) annotation, _DisplaySql_ also displays the SQL statements executed before and after the test method body: in the @Before and @After methods with JUnit 4, and in the @BeforeEach and @AfterEach methods with JUnit 5 and JUnit 6. It does not display the SQL statements of the @BeforeClass / @AfterClass (@BeforeAll / @AfterAll) methods. With TestNG (`QuickPerfTestNGListener`), it displays only the SQL statements of the test method. With `QuickPerfSqlTestNGListener` ([Spring](Spring#testng)), _DisplaySql_ on a test method displays only the SQL statements of the test method, while _DisplaySql_ on the test class also displays, separately, those of the configuration methods of this class (@BeforeMethod, @AfterMethod, @BeforeClass...). <br>
+
+Both annotations also display the SQL executed by other threads while the test method runs (web server of `@SpringBootTest(webEnvironment = RANDOM_PORT)`, `@Async`...). With tests executed in parallel, this SQL may come from another test: see [SQL executed on other threads and parallel tests](SQL-annotations#sql-executed-on-other-threads-and-parallel-tests).
 
 ⚠*We don't recommend committing this annotation. Indeed, the SQL statements would pollute the logs and may slow down the continuous integration build.*

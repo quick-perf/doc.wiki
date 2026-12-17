@@ -61,7 +61,7 @@ On the console:
 ## @DisplayAppliedAnnotations
 Displays applied QuickPerf annotations in the console.<br><br>
 Displays all applied QuickPerf annotations.<br><br>
-An annotation can have three [scopes](QuickPerf#Use-QuickPerf-annotations) (*global*, *test class*, *test method*). _@DisplayAppliedAnnotations_ is useful to see which annotations are applied to a test method.
+An annotation can have three [scopes](QuickPerf#annotation-scopes) (*global*, *test class*, *test method*). _@DisplayAppliedAnnotations_ is useful to see which annotations are applied to a test method.
 
 ### :mag_right: Example
 ```java
@@ -94,7 +94,7 @@ Disables QuickPerf annotations having a [global scope](QuickPerf#annotation-scop
 ### :wrench:  Elements
 |Name     |Type    | Meaning                                                     | Default value  |
 | --------|:------:|:------------------------------------------------------------|:--------------:|
-| comment | String |To comment on the reason why global annotations are disabled.|      -         |
+| comment | String |To comment on the reason why global annotations are disabled.|      ""        |
 
 
 ## @DisableQuickPerf
@@ -103,7 +103,7 @@ Disables all QuickPerf annotations on every [scope](QuickPerf#annotation-scopes)
 ### :wrench: Elements
 |Name     |Type    | Meaning                                                        | Default value  |
 | --------|:------:|:---------------------------------------------------------------|:--------------:|
-| comment | String |To comment on the reason why QuickPerf annotations are disabled.|      -         |
+| comment | String |To comment on the reason why QuickPerf annotations are disabled.|      ""        |
 
 ## @FunctionalIteration
 
@@ -151,6 +151,8 @@ On the console:
   ---- | -----------------------------------------
   Prio | Recorder
   ---- | -----------------------------------------
+  1998 | org.quickperf.sql.connection.TestConnectionProfiler
+  1999 | org.quickperf.sql.connection.ConnectionLeakListener
   2000 | org.quickperf.sql.PersistenceSqlRecorder
   2001 | org.quickperf.sql.display.DisplaySqlRecorder
   2002 | org.quickperf.sql.display.DisplaySqlOfTestMethodBodyRecorder
@@ -166,6 +168,8 @@ On the console:
   3000 | org.quickperf.jvm.allocation.bytewatcher.ByteWatcherRecorder
   3030 | org.quickperf.jvm.jfr.JfrEventsRecorder
   3060 | org.quickperf.jvm.rss.ProcessStatusRecorder
+  6998 | org.quickperf.sql.connection.TestConnectionProfiler
+  6999 | org.quickperf.sql.connection.ConnectionLeakListener
   7000 | org.quickperf.sql.PersistenceSqlRecorder
   7001 | org.quickperf.sql.display.DisplaySqlRecorder
   7002 | org.quickperf.sql.display.DisplaySqlOfTestMethodBodyRecorder

@@ -8,4 +8,10 @@ See also the [ExpectUpdate](./@ExpectUpdate) annotation.
 | value    | int |Maximum number of updates  |        0       |
 
 ### :mag_right: Example
+```java
     @ExpectMaxUpdate(1)
+    @Test
+    public void execute_one_update() {
+     //...
+    }
+```

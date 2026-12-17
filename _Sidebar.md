@@ -10,6 +10,7 @@
 ### **Supported frameworks**
 :point_right: &nbsp;**[JUnit 4](JUnit-4)**<br><br>
 :point_right: &nbsp;**[JUnit 5](JUnit-5)**<br><br>
+:point_right: &nbsp;**[JUnit 6](JUnit-6)**<br><br>
 :point_right: &nbsp;**[TestNG](TestNG)**<br><br>
 :point_right: &nbsp;**[Spring](Spring)**
 
@@ -20,9 +21,11 @@
 :point_right: &nbsp;**[Maven performance](https://github.com/quick-perf/maven-test-bench)**<br><br>
 :point_right: &nbsp;**[Spring Boot - JUnit 4](https://github.com/quick-perf/quickperf-examples/tree/master/springboot-junit4)**<br><br>
 :point_right: &nbsp;**[Spring Boot - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/springboot-junit5)**<br><br>
+:point_right: &nbsp;**[Spring Boot 3 - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/springboot3-junit5)**<br><br>
+:point_right: &nbsp;**[Spring Boot 4 - JUnit 6](https://github.com/quick-perf/quickperf-examples/tree/master/springboot4-junit6)**<br><br>
+:point_right: &nbsp;**[Hibernate - JUnit 6](https://github.com/quick-perf/quickperf-examples/tree/master/hibernate-junit6)**<br><br>
 :point_right: &nbsp;**[Micronaut Data - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/micronaut-data-jdbc)**<br><br>
-:point_right: &nbsp;**[Micronaut - Spring - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/micronaut-hibernate-jpa)**<br><br>
-:point_right: &nbsp;**[Quarkus - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/quarkus)**
+:point_right: &nbsp;**[Micronaut - Spring - JUnit 5](https://github.com/quick-perf/quickperf-examples/tree/master/micronaut-hibernate-jpa)**
 
 ### **Miscellaneous**
 :point_right: &nbsp;**[FAQ](Frequently-Asked-Questions)**<br><br>

@@ -65,7 +65,7 @@ The following SQL statements are then sent to the database:
     from
         Team team0_ 
     where
-        team0_.id=?"
+        team0_.id=?
     
     Params:[(2)]
 ```
@@ -141,10 +141,6 @@ Hereafter, we show that, with the help of QuickPerf, we can quickly detect and f
 
 # Easily detect N+1 selects with QuickPerf
 
-## Use QuickPerf live for Spring Boot applications
-[QuickPerf live](https://github.com/quick-perf/quickperf-live#quickperf-live) can generate QuickPerf tests that reproduce and detect N+1 select.
-
-
 ## Add @ExpectSelect on the test method
 
 We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotation on a test method*** to check the number of executed SELECT statements.
@@ -158,17 +154,21 @@ We can detect N+1 select by adding ***[@ExpectSelect](./@ExpectSelect) annotatio
 
 ```
 [PERF] You may think that <1> select statement was sent to the database
-       But in fact <3>...
+       But there are in fact <3>...
 
-💣  You may have even more select statements with production data.
+💣 You may have even more select statements with production data.
+Be careful with the cost of JDBC roundtrips: https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/
+
+💡 Perhaps you are facing an N+1 select issue
+...
 ```
 
-## Configure @DisableSameSelectTypesWithDifferentParamValues annotation with a global scope
+## Configure @ExpectNoNPlusOneSelects annotation with a global scope
 
 The outcome of an N+1 select may be to get the same SELECT statements with different values. In the previous examples, the N+1 select outcome was to have additional SELECT statements on Team table. These other SELECT statements are the same apart from the id value of the Team table.
 
 
-We can systematically detect this pattern by configuring ***@DisableSameSelectTypesWithDifferentParamValues annotation with a [global scope](QuickPerf#annotation-scopes)***: 
+We can systematically detect this pattern by configuring ***[@ExpectNoNPlusOneSelects](./@ExpectNoNPlusOneSelects) annotation with a [global scope](QuickPerf#annotation-scopes)***:
 
 ```java
 package org.quickperf;
@@ -186,7 +186,7 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
     public Collection<Annotation> specifyAnnotationsAppliedOnEachTest() {
 
         return Arrays.asList(
-                 disableSameSelectTypesWithDifferentParams()
+                 expectNoNPlusOneSelects()
         );
 
     }
@@ -196,35 +196,58 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 ⚠️ *The class implementing `SpecifiableGlobalAnnotations` has to be in the `org.quickperf` package.*
 
 
-If a test executes several same select types with different parameter values, then it will fail.
+If a test executes several same select types with different parameter values, then it will fail:
+```
+[PERF] Same SELECT types with different parameter values
+
+💣 You may have even more select statements with production data.
+Be careful with the cost of JDBC roundtrips: https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/
+
+💡 Perhaps you are facing an N+1 select issue
+...
+```
+
+If a test is allowed to execute N+1 selects, annotate it with [@AllowNPlusOneSelects](./@AllowNPlusOneSelects)(comment = "...").
 
 ## Code examples
 
 Hibernate code examples are available to play with these two ways of detecting N+1 selects: <br>
 :point_right: &nbsp; [Hibernate JUnit 4 code example](https://github.com/quick-perf/quickperf-examples/blob/master/hibernate-junit4/src/test/java/org/quickperf/sql/HibernateJUnit4Test.java) <br>
 :point_right: &nbsp; [Hibernate JUnit 5 code example](https://github.com/quick-perf/quickperf-examples/blob/master/hibernate-junit5/src/test/java/org/quickperf/sql/HibernateJUnit5Test.java) <br>
+:point_right: &nbsp; [Hibernate JUnit 6 code example](https://github.com/quick-perf/quickperf-examples/blob/master/hibernate-junit6/src/test/java/org/quickperf/sql/HibernateJUnit6Test.java) <br>
 :point_right: &nbsp; [Hibernate TestNG code example](https://github.com/quick-perf/quickperf-examples/blob/master/hibernate-testng/src/test/java/org/quickperf/sql/HibernateTestNGTest.java) <br>
 
-The use of QuickPerf to detect N+1 selects in a Spring Boot, a Quarkus or a Micronaut application is demonstrated in [this repository](https://github.com/quick-perf/quickperf-examples).
+The use of QuickPerf to detect N+1 selects in a Spring Boot or a Micronaut application is demonstrated in [this repository](https://github.com/quick-perf/quickperf-examples).
 
 # Easily fix N+1 selects with QuickPerf
 
-QuickPerf automatically detects that the tested code uses _Hibernate_ or _Spring Data JPA_. When a test is failing possibly due to an N+1 select, QuickPerf proposes ways to fix an N+1 select with _Hibernate_ or _Spring Data JPA_:
+QuickPerf automatically detects that the tested code uses _Hibernate_, _Spring Data JPA_ or _Micronaut Data_. When a test is failing possibly due to an N+1 select, QuickPerf proposes ways to fix an N+1 select.
+
+With _Hibernate_ (the _Spring Data JPA_ part is added when _Spring Data JPA_ is also used):
 
 ```
-Perhaps you are facing an N+1 select issue
+💡 Perhaps you are facing an N+1 select issue
 	* With Hibernate, you may fix it by using JOIN FETCH
 	                                       or LEFT JOIN FETCH
 	                                       or FetchType.LAZY
 	                                       or ...
+	  Some examples: https://stackoverflow.com/questions/32453989/what-is-the-solution-for-the-n1-issue-in-jpa-and-hibernate
+	                 https://stackoverflow.com/questions/52850442/how-to-get-rid-of-n1-with-jpa-criteria-api-in-hibernate/52945771?stw=2#52945771
+	                 https://thorben-janssen.com/jpa-21-entity-graph-part-1-named-entity/
 ```
 ```
-	* With Spring Data JPA, you may fix it by adding
-		@EntityGraph(attributePaths = { "..." }) on repository method.
+	* With Spring Data JPA, you may fix it by adding @EntityGraph(attributePaths = { "..." })
+	  on repository method: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html#jpa.entity-graph
 ```
 
-As suggested by QuickPerf, the [first N+1 select example](#n1-select-coming-from-an-eager-fetch-type
-) can be fixed can be fixed by specifying a LAZY fetch type:
+With _Micronaut Data_:
+```
+💡 Perhaps you are facing an N+1 select issue
+	 With Micronaut Data, you may fix it by using the @Join annotation on your repository interface:
+	 https://micronaut-projects.github.io/micronaut-data/latest/guide/#joinQueries
+```
+
+As suggested by QuickPerf, the [first N+1 select example](#n1-select-coming-from-an-eager-fetch-type) can be fixed by specifying a LAZY fetch type:
 ```java
     @ManyToOne(targetEntity = Team.class, fetch = FetchType.LAZY)
     @JoinColumn(name = "team_id")
@@ -233,9 +256,9 @@ As suggested by QuickPerf, the [first N+1 select example](#n1-select-coming-from
 
 With the [second N+1 select example](#n1-select-with-a-lazy-fetch-type), players and their team can be loaded with one SELECT statement by adding a JOIN FETCH or a LEFT JOIN FETCH in the JPA query:
 ```java
-    List<Player> players = fromPlayer.getResultList();
     TypedQuery<Player> fromPlayer = entityManager.createQuery("FROM Player p LEFT JOIN FETCH p.team"
                                                             , Player.class);
+    List<Player> players = fromPlayer.getResultList();
 
 ```
 

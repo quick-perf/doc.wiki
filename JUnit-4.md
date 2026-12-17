@@ -17,16 +17,16 @@ To use it, you have to this dependency
 <dependency>
   <groupId>org.quickperf</groupId>
   <artifactId>quick-perf-junit4</artifactId>
-  <version>1.1.0<version>
+  <version>1.2.0</version>
   <scope>test</scope>
 </dependency>
 ```
-With this dependency, you have access to [core](Core-annotations) and [JVM](JVM-annotations) annotations, [*except the JVM profiling annotations*](JVM-annotations#Profile-or-check-your-JVM),.
+With this dependency, you have access to [core](Core-annotations) and [JVM](JVM-annotations) annotations, [*except the JVM profiling annotations*](JVM-annotations#Profile-or-check-your-JVM).
 
-*Java code example with QuickPerfSpringRunner*
+*Java code example with QuickPerfJUnitRunner*
 ```java
 	import org.junit.runner.RunWith;
-	import quickperf.junit4.QuickPerfJUnitRunner;
+	import org.quickperf.junit4.QuickPerfJUnitRunner;
 
 	@RunWith(QuickPerfJUnitRunner.class)
 	public class AccountTest {
@@ -41,9 +41,24 @@ In addition to the dependency mentioned in the [QuickPerfJUnitRunner](#QuickPerf
 <dependency>
   <groupId>org.quickperf</groupId>
   <artifactId>quick-perf-sql-annotations</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <scope>test</scope>
 </dependency>
+```
+
+⚠️ Give every QuickPerf artifact the same version: a QuickPerf 1.2.0 artifact needs the `quick-perf-core` of 1.2.0. With Maven, you can import `quick-perf-bom` and drop the `<version>` lines.
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.quickperf</groupId>
+      <artifactId>quick-perf-bom</artifactId>
+      <version>1.2.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
 ```
 
 You also need to build a datasource proxy with *QuickPerfSqlDataSourceBuilder* and use this proxy in your test. 
@@ -53,11 +68,12 @@ Look at the example below.
 *Java code example using QuickPerfSqlDataSourceBuilder and a SQL annotation*
 ```java
 	import org.junit.runner.RunWith;
-	import quickperf.junit4.QuickPerfJUnitRunner;
+	import org.quickperf.junit4.QuickPerfJUnitRunner;
 
         import net.ttddyy.dsproxy.support.ProxyDataSource;
         import org.hibernate.jpa.HibernatePersistenceProvider;
         import org.junit.Before;
+        import org.junit.Test;
         import org.quickperf.sql.entities.Book;
 
         import javax.persistence.EntityManagerFactory;
@@ -69,10 +85,10 @@ Look at the example below.
 
         import org.quickperf.sql.config.QuickPerfSqlDataSourceBuilder;
 
-        import org.quickperf.sql.annotation.SelectNumber;
+        import org.quickperf.sql.annotation.ExpectMaxSelect;
 
 	@RunWith(QuickPerfJUnitRunner.class)
-	public class bookTest {
+	public class BookTest {
 
           private EntityManagerFactory emf;
 

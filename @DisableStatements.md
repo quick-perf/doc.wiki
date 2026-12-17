@@ -1,3 +1,5 @@
+⚠️ **Deprecated since QuickPerf 1.2.0.** Use [@ExpectNoStatements](./@ExpectNoStatements) instead, and `SqlAnnotationBuilder.expectNoStatements()` instead of `SqlAnnotationBuilder.disableStatements()`. Both annotations do the same verification: if both apply to a test, QuickPerf verifies it once. [@AllowStatements](./@AllowStatements) and the deprecated [@EnableStatements](./@EnableStatements) cancel both.
+
 The _DisableStatements_ annotation ensures a [java.sql.PreparedStatement](https://docs.oracle.com/en/java/javase/11/docs/api/java.sql/java/sql/PreparedStatement.html) or a [java.sql.CallableStatement](https://docs.oracle.com/en/java/javase/11/docs/api/java.sql/java/sql/CallableStatement.html) is used to execute the queries. The test will fail with a [java.sql.Statement](https://docs.oracle.com/en/java/javase/11/docs/api/java.sql/java/sql/Statement.html).
 
-We recommend configuring this annotation with a [global scope](QuickPerf#annotation-scopes).
+Configure [@ExpectNoStatements](./@ExpectNoStatements) with a [global scope](QuickPerf#annotation-scopes) instead.

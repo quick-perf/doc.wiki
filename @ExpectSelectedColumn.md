@@ -5,7 +5,7 @@ Verifies the number of selected columns. <br>
 ### :wrench: Elements 
 |Name     |Type | Meaning                     | Default value  |
 | --------|:---:|:--------------------------:|:--------------:|
-| value   | int |Number of selected columns  |        0       |
+| value   | int |Number of selected columns  |        1       |
 
 ### :mag_right: Example
 ```java

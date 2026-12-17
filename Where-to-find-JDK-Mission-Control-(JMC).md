@@ -1,5 +1,5 @@
 There are several ways to get JDK Mission Control (JMC):
-* The last JMC release can be found [here (AdoptOpenJDK)](https://adoptopenjdk.net/jmc.html) 
+* The last JMC release can be found [here (Eclipse Adoptium)](https://adoptium.net/jmc)
 * With [Oracle](https://jdk.java.net/jmc/)
 * A _jmc_ executable is available in the _bin_ folder of some Oracle JDK (*10   >= version >= 1.7u40*)
 * With Azul [Zulu Mission Control](https://www.azul.com/products/zulu-mission-control/)

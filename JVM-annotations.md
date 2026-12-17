@@ -27,6 +27,16 @@
 # One JVM by test method
 ⚠️ *If you use one of the JVM annotations, the test method is executed in a dedicated JVM.*
 
+`QuickPerfJUnitRunner`, `QuickPerfSpringRunner`, `quick-perf-junit5` (on JUnit 5 and JUnit 6) and `QuickPerfTestNGListener` (`quick-perf-testng`) start this dedicated JVM.
+
+⚠️ The [JUnit 6](JUnit-6) extension (`quick-perf-junit6`) never starts a dedicated JVM, so it does not apply the JVM annotations. A JVM annotation on a test method or on its class makes the test fail before it runs, with an `ExtensionConfigurationException`. The [global JVM annotations](#global-jvm-annotations) are ignored with a warning. `QuickPerfSqlTestNGListener` does not support the JVM annotations either, and no message says so.
+
+With `quick-perf-junit5`, each invocation of a test template (`@RepeatedTest`, `@ParameterizedTest`, `@ParameterizedClass`...) and each dynamic test of a `@TestFactory` method is executed once, in its own dedicated JVM. See [Parameterized and repeated tests](JUnit-5#parameterized-and-repeated-tests) and [Dynamic Tests](JUnit-5#dynamic-tests).
+
+The dedicated JVM does not get the system properties of the test JVM: set them with `@JvmOptions("-Dname=value")`.
+
+When the class path of the test JVM has 2048 characters or more, QuickPerf starts the dedicated JVM with a `class_path.jar` file of its working folder, whose manifest lists the class path, so that the command line stays short. In the dedicated JVM, `java.class.path` is then the path of this jar. To change the threshold, set the `quickperf.classPathJarThreshold` system property of the test JVM, in number of characters, for example `-Dquickperf.classPathJarThreshold=4096`.
+
 # How to get the JVM options added by QuickPerf?
 Some JVM annotations configure JVM options.
 
@@ -50,13 +60,15 @@ JVM OPTIONS
 ```
 
 # Configure your test JVM
+The `unit` element of the JVM annotations is an `org.quickperf.jvm.allocation.AllocationUnit`: `BYTE`, `KILO_BYTE`, `MEGA_BYTE` or `GIGA_BYTE`.
+
 ## @HeapSize
 This annotation makes the test executed in a specific JVM with the given heap size.
 
 ### :wrench: Elements
 |Name      |Type           | Meaning                  |
 | -------- |:--------------:|--------------------------|
-| value    | long           |Heap size value (Xms=Xmx) |
+| value    | int            |Heap size value (Xms=Xmx) |
 | unit     | AllocationUnit |Allocation unit           |
 ### :mag_right: Example
  ```java
@@ -70,7 +82,7 @@ This annotation makes the test executed in a specific JVM having the given initi
 ### :wrench: Elements
 |Name      |Type           | Meaning                            |
 | -------- |:--------------:|------------------------------------|
-| value    | long           |Initial and minimum heap size value |
+| value    | int            |Initial and minimum heap size value |
 | unit     | AllocationUnit |Allocation unit                     |
 ### :mag_right: Example
   ```java
@@ -82,7 +94,7 @@ This annotation  annotation makes the test executed in a specific JVM having the
 ### :wrench: Elements
 |Name      |Type           | Meaning                 |
 | -------- |:--------------:|-------------------------|
-| value    | long           |Maximum heap size value  |
+| value    | int            |Maximum heap size value  |
 | unit     | AllocationUnit |Allocation unit          |
 ### :mag_right: Example
   ```java
@@ -212,7 +224,7 @@ This annotation makes the test fail if the heap allocation of the test method th
 ### :wrench: Elements
 |Name      |Type           | Meaning          | 
 | -------- |:--------------:|------------------|
-| value    | long           |Allocation value  |   
+| value    | double         |Allocation value  |
 | unit     | AllocationUnit |Allocation unit   |
 
 ### :mag_right: Example
@@ -287,7 +299,7 @@ This annotation will make the test fail if the [Resident Set Size (RSS)](https:/
 ### :wrench: Elements
 |Name      |Type           | Meaning   | 
 | -------- |:--------------:|:---------:|
-| value    | long           |value      |   
+| value    | double         |value      |
 | unit     | AllocationUnit |RAM unit   |
 
 # Profile or check your JVM
@@ -297,21 +309,20 @@ To be able to use the [ProfileJvm](#profilejvm) and [ExpectNoJvmIssue](#expectno
 <dependency>
    <groupId>org.quickperf</groupId>
    <artifactId>quick-perf-jfr-annotations</artifactId>
-   <version>1.1.0</version>
+   <version>1.2.0</version>
    <scope>test</scope>
 </dependency>
 ```
-If you get an org.openjdk.jmc:flightrecorder.rules.jdk:pom:7.0.0 not found issue, read [this](Frequently-Asked-Questions#orgopenjdkjmcflightrecorderrulesjdkpom700-not-found) to fix it.
 
 With these annotations, the JVM is profiled with the [JDK Flight Recorder](https://en.wikipedia.org/wiki/JDK_Flight_Recorder) (JFR), an event recorder built into the JVM.
 
 The profiling content is saved in a _.jfr_ file.
 
-⚠️ JFR profiling works with 
+⚠️ `quick-perf-jfr-annotations` needs a JDK 8+. JFR profiling works with
 * OpenJDK JDK >= 11
 * OpenJDK JDK 8 with a version greater than u262/u272 (following vendors) <br>
   👉 Article from Marcus Hirt giving details: http://hirt.se/blog/?p=1235
-* Oracle JDK >= 1.7u40
+* Oracle JDK >= 8
 
 
 ## @ProfileJvm
@@ -323,25 +334,16 @@ _ProfileJvm_ annotation also displays some JVM profiling data (GC times, heap al
 
 :bulb: [Where to find JDK Mission Control (JMC)?](Where-to-find-JDK-Mission-Control-(JMC))
 
-⚠️ From JDK 16, to see the allocation metrics, you need to enable the _TLAB_ and _outside TLAB_ JFR events. To do this, update the `profile.jfc` file contained into the`jdk_folder\lib\jfr` folder:
-```
-    <event name="jdk.ObjectAllocationInNewTLAB">
-      <setting name="enabled" control="memory-profiling-enabled-medium">true</setting>
-      <setting name="stackTrace">true</setting>
-    </event>
+From JDK 16, QuickPerf estimates the total allocation and the allocation rate from the `jdk.ObjectAllocationSample` JFR events, which are enabled by default. The ALLOCATION section then shows only `Total` and `Allocation rate`, without the `Inside TLAB` and `Outside TLAB` lines.
 
-    <event name="jdk.ObjectAllocationOutsideTLAB">
-      <setting name="enabled" control="memory-profiling-enabled-medium">true</setting>
-      <setting name="stackTrace">true</setting>
-    </event>
-```
+Before JDK 16, the allocation metrics come from the `jdk.ObjectAllocationInNewTLAB` and `jdk.ObjectAllocationOutsideTLAB` JFR events. If these events are disabled, QuickPerf shows `(*)` instead of the values, and explains how to enable them in the `profile.jfc` file.
 
-### :mag_right: Example
+### :mag_right: Example (JDK 11)
 ```
 [QUICK PERF] JVM was profiled with JDK Flight Recorder (JFR).
 The recording file is available here: C:\Users\JEANBI~1\AppData\Local\Temp\QuickPerf-9292511997956298899\jvm-profiling.jfr
 You can open it with JDK Mission Control (JMC).
-Where to find JDK Mission Control? 👉 https://tinyurl.com/find-jmc
+Where to find JDK Mission Control? 👉 https://tinyurl.com/jdkmc
 ```
 
 ```
@@ -381,7 +383,7 @@ Where to find JDK Mission Control? 👉 https://tinyurl.com/find-jmc
 
 With this annotation, JVM is profiled with Java Flight Recorder (JFR).<br>
 
-Based on the profiling, some [JMC rules](http://hirt.se/blog/?p=920) are evaluated. For each rule a score is attributed. The maximum score value is 100. The test will fail if one rule has a score greater than this expected (by default 60)<br><br> 
+Based on the profiling, some [JMC rules](http://hirt.se/blog/?p=920) are evaluated. For each rule a score is attributed. The maximum score value is 100. The test will fail if one rule has a score greater than or equal to the expected score (by default 60)<br><br>
 Things like significant primitives to object conversions can be detected:
 ```
 [PERF] JMC rules are expected to have score less than <50>.
@@ -412,6 +414,8 @@ then you can increase the stack depth value in this way:
 @JvmOptions("-XX:FlightRecorderOptions=stackdepth=128")
 ```
 
+QuickPerf ignores the following JMC rules: *TLAB Allocation Ratio*, *Competing Processes*, *Command Line Options Check*, *Metaspace Live Set Trend*, *High JVM CPU Load*, *GC Stall*, *Garbage Collection Info*, *GCs Caused by Heap Inspection*, *GCs Caused by System.gc()* and *String Deduplication*.
+
 ### :wrench: Elements
 |Name      |Type           | Meaning           | Default value |
 | -------- |:--------------:|:-----------------:|:-------------:|
@@ -421,7 +425,12 @@ then you can increase the stack depth value in this way:
 
 Annotations with a [global scope](QuickPerf#annotation-scopes) apply to each test.
 
-`org.quickperf.jvm.annotation.JvmAnnotationBuilder` and `org.quickperf.jvm.jfr.annotation.JfrAnnotationBuilder` help to configure JVM annotations with a global scope.
+`org.quickperf.jvm.annotations.JvmAnnotationBuilder` and `org.quickperf.jvm.jfr.annotation.JfrAnnotationBuilder` help to configure JVM annotations with a global scope.
+
+⚠️ The [JUnit 6](JUnit-6) extension (`quick-perf-junit6`) does not apply the global JVM annotations: the tests run with the other global annotations, and QuickPerf prints a warning, for example:
+```
+[QUICK PERF] The QuickPerf JUnit 6 extension (quick-perf-junit6) does not apply the global annotation @HeapSize of org.quickperf.QuickPerfConfiguration: it needs QuickPerf to start a dedicated JVM for each test, but the extension executes every test in the JVM running JUnit.
+```
 
 # Test examples
 [With JUnit 4](https://github.com/quick-perf/quickperf-examples/tree/master/jvm-junit4)<br><br>

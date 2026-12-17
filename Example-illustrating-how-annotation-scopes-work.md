@@ -14,8 +14,8 @@ public class QuickPerfConfiguration implements SpecifiableGlobalAnnotations {
 
     public Collection<Annotation> specifyAnnotationsAppliedOnEachTest() {
 
-        // CoreAnnotationBuilder, SqlAnnotationBuilder and JvmAnnotationBuilder help to build and configure global annotations
-        Annotation expectedSelectNumber = SqlAnnotationBuilder.expectSelectNumber(3);
+        // CoreAnnotationBuilder, SqlAnnotationBuilder, JvmAnnotationBuilder and JfrAnnotationBuilder help to build and configure global annotations
+        Annotation expectedSelectNumber = SqlAnnotationBuilder.expectSelect(3);
 
         return Collections.singletonList(expectedSelectNumber);
 
@@ -32,7 +32,7 @@ import org.junit.Test;
 
 public class AClassWithGlobalScopeAnnotationAppliedTest {
 
-     //@ExpectSelectNumber(3) annotation is applied
+     //@ExpectSelect(3) annotation is applied
      @Test
      public void a_test_method() {
          //...
@@ -45,22 +45,22 @@ public class AClassWithGlobalScopeAnnotationAppliedTest {
 package org.mycompany;
 
 import org.junit.Test;
-import org.quickperf.sql.annotation.MaxSqlSelect;
+import org.quickperf.sql.annotation.ExpectSelect;
 
-@ExpectSelectNumber(2) // CLASS SCOPE
-                      // This annotation overrides the annotation
-                      // defined in QuickPerfConfiguration class (GLOBAL SCOPE)
+@ExpectSelect(2) // CLASS SCOPE
+                 // This annotation overrides the annotation
+                 // defined in QuickPerfConfiguration class (GLOBAL SCOPE)
 public class AClassWithAnnotationsTest {
 
-    // @ExpectSelectNumber(2) annotation placed on class is applied
+    // @ExpectSelect(2) annotation placed on class is applied
     @Test
     public void a_test_method() {
         //...
     }
 
-    @ExpectSelectNumber(1) // METHOD SCOPE
-                          // This annotation overrides the annotation placed
-                          // on class
+    @ExpectSelect(1) // METHOD SCOPE
+                     // This annotation overrides the annotation placed
+                     // on class
     @Test
     public void a_test_method_with_quick_perf_annotation() {
         //...

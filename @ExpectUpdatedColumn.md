@@ -5,7 +5,7 @@ See also the [ExpectMaxUpdatedColumn](./@ExpectMaxUpdatedColumn) annotation.
 ### :wrench: Elements 
 |Name       |Type | Meaning                             | Default value  |
 | --------  |:---:|:----------------------------------:|:--------------:|
-| value     | int |Expected number of updated columns  |        0       |
+| value     | int |Expected number of updated columns  |        1       |
 
 ### :mag_right: Example
 ```java

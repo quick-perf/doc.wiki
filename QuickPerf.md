@@ -9,7 +9,7 @@
 ---
 <p align="center">
   <a href="https://search.maven.org/search?q=org.quickperf">
-    <img src="https://maven-badges.herokuapp.com/maven-central/org.quickperf/quick-perf/badge.svg"
+    <img src="https://img.shields.io/maven-central/v/org.quickperf/quick-perf.svg"
          alt="Maven Central">
   </a>
   &nbsp;&nbsp;
@@ -21,20 +21,15 @@
   <a href="Frequently-Asked-Questions">
       :question:
   </a> 
-  &nbsp;&nbsp;
-  <a href="https://gitter.im/quickperf">
-     <img src="https://img.shields.io/gitter/room/quick-perf/quickperf?color=orange"
-          alt = "Gitter">
-  </a>
 <p align="center">
 
 ---
 
 <h3>🚀&nbsp;<a href="https://github.com/quick-perf/quickperf/releases">Release notes</a></h3>
 
-QuickPerf works with a JDK 1.7+.<br>
-
-:speaker: ***New QuickPerf project for Spring Boot applications! [QuickPerf Live](https://github.com/quick-perf/quickperf-live#quickperf-live)***
+QuickPerf works with a JDK 1.7+. Some artifacts need a more recent JDK:
+* JDK 8+: `quick-perf-junit5`, `quick-perf-testng`, `quick-perf-testng-sql-listener`, `quick-perf-jfr-annotations`, `quick-perf-sql-spring5`, `quick-perf-junit4-spring5` and `quick-perf-springboot2-sql-starter`
+* JDK 17+: `quick-perf-junit6` and `quick-perf-sql-spring-boot-starter`
 
 ## Configure
 <table>
@@ -42,13 +37,12 @@ QuickPerf works with a JDK 1.7+.<br>
     <td align="center"><h3><a href="./Spring">Spring</a></h3></td>
     <td align="center"><h3><a href="./JUnit-4">JUnit 4</a></h3></td>
     <td align="center"><h3><a href="./JUnit-5">JUnit 5</a></h3></td>
+    <td align="center"><h3><a href="./JUnit-6">JUnit 6</a></h3></td>
     <td align="center"><h3><a href="./TestNG">TestNG</a></h3></td>
-   </td>
  </tr>
  <tr>
     <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples#micronaut">Micronaut</h3> <i><b>Preview</b></i></a></td>
-    <td align="center"><h3><a href="https://github.com/quick-perf/quickperf-examples/tree/master/quarkus">Quarkus</h3> <i><b>Preview</b></i></a></td>
- <td align="center"><h3><a href="https:./Have-clickable-links-in-your-IDE">IDE<br/>clickable<br/>links</a></h3>
+ <td align="center"><h3><a href="./Have-clickable-links-in-your-IDE">IDE<br/>clickable<br/>links</a></h3>
  </tr>
  <tr>
     </tr>
@@ -63,7 +57,8 @@ An annotation can have three scopes: **global**, **class**, **method**
 * **Global scope** <br>
 The annotation applies to each [QuickPerf test](QuickPerf-test).<br>
 To configure global scope annotations, create a class implementing `SpecifiableGlobalAnnotations` interface in an `org.quickperf` package.  <br>
-`CoreAnnotationBuilder`, `SqlAnnotationBuilder`, and `JvmAnnotationBuilder`are available to help to build global scope annotations.
+`CoreAnnotationBuilder`, `SqlAnnotationBuilder`, `JvmAnnotationBuilder` and `JfrAnnotationBuilder` are available to help to build global scope annotations.<br>
+With [JUnit 6](JUnit-6) (`quick-perf-junit6`), the global JVM annotations are not applied: a warning is printed.
 * **Class scope** <br>
 The annotation is on the test class. It overrides the configuration of the same annotation with global scope.
 * **Test method scope** <br>
@@ -100,5 +95,5 @@ The annotation is on the test method. It overrides the configuration of the same
 The answer to your question may be [here](./Frequently-Asked-Questions).
 
 ## Project examples
-[QuickPerf examples (*JUnit 4*, *JUnit 5*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *Quarkus*, *...*)](https://github.com/quick-perf/quickperf-examples)<br/><br/>
+[QuickPerf examples (*JUnit 4*, *JUnit 5*, *JUnit 6*, *TestNG*, *Hibernate*, *Spring*, *Spring Boot*, *Micronaut*, *...*)](https://github.com/quick-perf/quickperf-examples)<br/><br/>
 [Maven performance](https://github.com/quick-perf/maven-test-bench)

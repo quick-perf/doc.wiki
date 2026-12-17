@@ -21,9 +21,20 @@ See example below for file export.<p>
    }
  
    // annotated test method
+   @Test
    @AnalyzeSql(writerFactory = FileWriterBuilder.class)
    public void select() {
-           ...
-       };
+       ...
    }
 ```
+
+### :mag_right: Global scope
+`SqlAnnotationBuilder.analyzeSql(...)` builds the annotation for a [global scope](QuickPerf#annotation-scopes). Give it `org.quickperf.writer.DefaultWriterFactory.class` to display the report on the console, or your own `WriterFactory` class:
+```java
+    public Collection<Annotation> specifyAnnotationsAppliedOnEachTest() {
+        return Arrays.asList(SqlAnnotationBuilder.analyzeSql(DefaultWriterFactory.class));
+    }
+```
+Before QuickPerf 1.2.0, `SqlAnnotationBuilder.analyzeSql(...)` accepted only `DefaultWriterFactory.class` and failed with a `StackOverflowError`.
+
+Before QuickPerf 1.2.0, with a test executed in a dedicated JVM by a [JVM annotation](JVM-annotations#one-jvm-by-test-method), such as [@HeapSize](JVM-annotations#heapsize), the report showed `MAX TIME: 0 ms`.

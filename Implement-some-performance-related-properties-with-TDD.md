@@ -140,10 +140,13 @@ public class PlayerRepositoryTest {
 Let's restart the test. Now the test is failing!
 ```
 [PERF] You may think that <1> select statement was sent to the database
-       But in fact <3>...
+       But there are in fact <3>...
 
-💣  You may have even more select statements with production data.
-Be careful with the cost of JDBC server roundtrips: https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/
+💣 You may have even more select statements with production data.
+Be careful with the cost of JDBC roundtrips: https://blog.jooq.org/2017/12/18/the-cost-of-jdbc-server-roundtrips/
+
+💡 Perhaps you are facing an N+1 select issue
+...
 ```
 
 **Implement a resource usage property: number of JDBC roundtrips**
@@ -182,7 +185,7 @@ public class PlayerRepositoryTest {
 After that, we could for example check the query execution time with a production-like database:
 
 ``` java
-    @ExpectMaxQueryExecutionTime(value = 20, unit = TimeUnit.MILLISECONDS)
+    @ExpectMaxQueryExecutionTime(thresholdInMilliSeconds = 20)
     @ExpectSelectedColumn(3)
     @ExpectSelect(1)
     @Test

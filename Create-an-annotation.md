@@ -18,7 +18,7 @@ On this page, you will learn the principles to create a QuickPerf annotation. Af
 
 # Principles to create a QuickPerf annotation
 
-*The code examples below come from [sql-annotations Maven module](https://github.com/quick-perf/quickperf/tree/master/sql-annotations).*
+*The code examples below come from [sql-annotations Maven module](https://github.com/quick-perf/quickperf/tree/master/sql/sql-annotations).*
 
 ## Declare an SPI implementation
 QuickPerf uses the Service Provider Interface ([SPI](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html)) to dynamically load the configurations of annotations.
@@ -44,7 +44,7 @@ public class SqlConfigLoader implements QuickPerfConfigLoader {
     public Collection<AnnotationConfig> loadAnnotationConfigs() {
         return Arrays.asList(
                 // ..
-                , SqlAnnotationsConfigs.DISABLE_EXACTLY_SAME_SQL_SELECTS
+                , SqlAnnotationsConfigs.EXPECT_NO_DUPLICATE_SELECTS
                 // ...
         );
     }
@@ -72,11 +72,12 @@ The configuration of an annotation is defined with the help of an instance of An
 ```java
 class SqlAnnotationsConfigs {
 
-	static final AnnotationConfig DISABLE_EXACTLY_SAME_SQL_SELECTS = new AnnotationConfig.Builder()
+	static final AnnotationConfig EXPECT_NO_DUPLICATE_SELECTS = new AnnotationConfig.Builder()
 			.perfRecorderClass(PersistenceSqlRecorder.class)
-			.perfMeasureExtractor(HasExactlySameSelectExtractor.INSTANCE)
+			.perfMeasureExtractor(SelectAnalysisExtractor.INSTANCE)
 			.perfIssueVerifier(HasExactlySameSelectVerifier.INSTANCE)
-			.build(DisableSameSelects.class);
+			.replace(DisableSameSelects.class)
+			.build(ExpectNoDuplicateSelects.class);
       // ...
 }
 ```
@@ -84,6 +85,7 @@ Let's explain the methods used in the example above:
 * *perfRecorderClass*: to specify a performance recorder, for example the set of SQL statements sent to database during the execution of the test method body 
 * *perfMeasureExtractor*: to define the way a performance measure is extracted from the recorder, for example if there exists exactly same SELECT statements sent to the database
 * *perfIssueVerifier*: to evaluate if a performance issue exists
+* *replace*: to declare that the annotation replaces another one, typically a deprecated one. When both annotations apply to a test, only the replacing annotation is verified. Here, _@ExpectNoDuplicateSelects_ replaces the deprecated _@DisableSameSelects_.
 * *build*: the annotation for which the annotation configuration is built
 
 You can use *testHasToBeLaunchedInASpecificJvm()* method to specify that the test method has to be executed in a specific JVM. A *testHasToBeLaunchedInASpecificJvm(AnnotationToJvmOptionConverter annotationToJvmOptionConverter)* method is also available to add some options to the JVM. 
@@ -94,7 +96,17 @@ An example for @Xmx:
             .testHasToBeLaunchedInASpecificJvm(XmxAnnotToJvmOptionConverter.INSTANCE)
             .build(Xmx.class);
 ```
-The code of XmxAnnotToJvmOptionConverter can be found [here](https://github.com/quick-perf/quickperf/blob/master/jvm-annotations/src/main/java/org/quickperf/jvm/config/library/XmxAnnotToJvmOptionConverter.java).
+The code of XmxAnnotToJvmOptionConverter can be found [here](https://github.com/quick-perf/quickperf/blob/master/jvm/jvm-annotations/src/main/java/org/quickperf/jvm/config/library/XmxAnnotToJvmOptionConverter.java).
+
+⚠️ The [JUnit 6](JUnit-6) extension (`quick-perf-junit6`) never applies an annotation configured with *testHasToBeLaunchedInASpecificJvm*. On the test method or its class, the annotation makes the test fail before it runs. In the global annotations, it is ignored with a warning.
+
+You can use *cancelBehaviorOf(annotationClass)* to specify that the annotation cancels the behavior of another annotation. Call it several times to cancel several annotations. An example for @AllowDuplicateSelects, which cancels @ExpectNoDuplicateSelects and the deprecated @DisableSameSelects:
+```java
+	static final AnnotationConfig ALLOW_DUPLICATE_SELECTS = new AnnotationConfig.Builder()
+			.cancelBehaviorOf(ExpectNoDuplicateSelects.class)
+			.cancelBehaviorOf(DisableSameSelects.class)
+			.build(AllowDuplicateSelects.class);
+```
 
 # Create a core, a JVM or a SQL annotation
 You need to:
@@ -105,7 +117,7 @@ loadRecorderExecutionOrdersAfterTestMethod() methods of [QuickPerfConfigLoader i
 
 ## Steps to follow to add a SQL annotation to QuickPerf
 1) Add the SQL annotation [here](https://github.com/quick-perf/quickperf/tree/master/sql/sql-annotations/src/main/java/org/quickperf/sql/annotation)
-2) Add a test [here](https://github.com/quick-perf/quickperf/tree/master/sql/sql-memory-test/src/test/java)
+2) Add a test [here](https://github.com/quick-perf/quickperf/tree/master/sql/sql-memory-test/src/test/java). If the test needs a test framework extension, add it as a scenario [here](https://github.com/quick-perf/quickperf/tree/master/junit5/junit-jupiter-sql-scenarios/src/test/java/org/quickperf/sql) instead, so that both the JUnit 5 and the JUnit 6 extensions run it.
 3) Add a new package in [sql-annotations Maven module](https://github.com/quick-perf/quickperf/tree/master/sql/sql-annotations/src/main/java/org/quickperf/sql)
 4) In this new package add a performance measure extractor and a performance issue verifier. You can look at [these examples](https://github.com/quick-perf/quickperf/tree/master/sql/sql-annotations/src/main/java/org/quickperf/sql/insert).
 5) Add an AnnotationConfig [here](https://github.com/quick-perf/quickperf/blob/master/sql/sql-annotations/src/main/java/org/quickperf/sql/config/library/SqlAnnotationsConfigs.java) (most of the time, you are going to use the `PersistenceSqlRecorder.class` performance recorder class)
@@ -114,7 +126,7 @@ loadRecorderExecutionOrdersAfterTestMethod() methods of [QuickPerfConfigLoader i
 8) In [SqlAnnotationBuilder](https://github.com/quick-perf/quickperf/blob/master/sql/sql-annotations/src/main/java/org/quickperf/sql/annotation/SqlAnnotationBuilder.java), add a method to can build the new annotation. This method could be used to define the annotation with [a global scope](QuickPerf#annotation-scopes).
 
 # Define custom annotations in a specific Maven module
-You can develop custom QuickPerf annotations and gather them in a Maven module. To develop the annotations, you can follow the [principles described above](#Principles-to-create-a-QuickPerf-annotation). To use them, you have to use the developed Maven dependency together with one QuickPerf dependency (see [here](JUnit-4) for JUnit4 or [here](Spring) for Spring). Don't hesitate to propose a [feature request](https://github.com/quick-perf/quickperf/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) and a PR to integrate your annotations in the QuickPerf project!
+You can develop custom QuickPerf annotations and gather them in a Maven module. To develop the annotations, you can follow the [principles described above](#Principles-to-create-a-QuickPerf-annotation). To use them, you have to use the developed Maven dependency together with one QuickPerf dependency (see [JUnit 4](JUnit-4), [JUnit 5](JUnit-5), [JUnit 6](JUnit-6), [TestNG](TestNG) or [Spring](Spring)). Don't hesitate to propose a [feature request](https://github.com/quick-perf/quickperf/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) and a PR to integrate your annotations in the QuickPerf project!
 
 
 # Test your new annotation

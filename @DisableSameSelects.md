@@ -1,1 +1,3 @@
+⚠️ **Deprecated since QuickPerf 1.2.0.** Use [@ExpectNoDuplicateSelects](./@ExpectNoDuplicateSelects) instead, and `SqlAnnotationBuilder.expectNoDuplicateSelects()` instead of `SqlAnnotationBuilder.disableSameSelects()`. Both annotations do the same verification: if both apply to a test, QuickPerf verifies it once. [@AllowDuplicateSelects](./@AllowDuplicateSelects) and the deprecated [@EnableSameSelects](./@EnableSameSelects) cancel both.
+
 The test will fail if at least two same SELECT statements are executed.

@@ -3,4 +3,4 @@ Cancels behavior of [DisableLikeWithLeadingWildcard](./@DisableLikeWithLeadingWi
 ### :wrench: Elements 
 |Name     |Type    | Meaning                                         | Default value  |
 | --------|:------:|:------------------------------------------------|:--------------:|
-| comment | String |Comment why like with leading wildcard is enabled|      -         |
+| comment | String |Comment why like with leading wildcard is enabled|      ""        |
